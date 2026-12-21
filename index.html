@@ -3,2264 +3,1542 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GenSehat - Media Edukasi Anemia &amp; Post-Test</title>
-  <!-- Google Fonts: Fredoka (Heading/Tombol) & Nunito (Paragraf) -->
+  <title>GenSehat - Media Edukasi Anemia & Post-Test</title>
+
+  <!-- Google Fonts: Fredoka (Judul, Angka, Tombol) & Nunito (Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            fredoka: ['"Fredoka"', 'sans-serif'],
+            nunito: ['"Nunito"', 'sans-serif'],
+          },
+          colors: {
+            berry: '#A8124B',
+            berryDark: '#870D3B',
+            berryLip: '#7A0C36',
+            pinkBorder: '#FAD6E2',
+            pinkShadow: '#F3C4D4',
+            pinkOutline: '#F493B5',
+            pinkRing: '#F4B8CD',
+            pinkSoft: '#FFEAF1',
+            mintSoft: '#E4F8EF',
+            teal: '#1E9B8A',
+            creamSoft: '#FFF3DC',
+            blueMintSoft: '#E5F4F7',
+            ink: '#2B2D42',
+            inkMuted: '#5F657A',
+          },
+        },
+      },
+    };
+  </script>
+
   <style>
-    /* ============================================================
-       DESIGN TOKENS & RESET DASAR
-       ============================================================ */
     :root {
-      --pink-bg: #FFF3F6;
-      --pink-soft: #FBD6E2;
-      --pink-border: #F4A6BE;
-      --mint-bg: #F1FBF6;
-      --mint-soft: #E8F7EF;
-      --mint-border: #A8DFC6;
-      --mint-accent: #3A9E78;
-      --teal: #2E8B67;
-      --berry: #B5175B;
-      --berry-dark: #8A0F44;
-      --cream-soft: #FFF5D9;
-      --cream-border: #F3D17A;
-      --cream-accent: #E5A000;
-      --ink: #2D3142;
-      --ink-muted: #63687A;
-      --footer-ink: #6B5C66;
-      --wrong-bg: #FFEBEF;
-      --wrong-border: #E05A84;
-      --wrong-text: #8A163E;
-      --card-shadow: 0 6px 0 rgba(244, 166, 190, 0.25), 0 12px 26px -12px rgba(181, 23, 91, 0.14);
-      --radius-card: 24px;
+      --bg-main: #FFF7FA;
+      --berry: #A8124B;
+      --berry-dark: #870D3B;
+      --berry-lip: #7A0C36;
+      --teal: #1E9B8A;
+      --border-soft: #FAD6E2;
+      --shadow-soft: #F3C4D4;
+      --text-main: #2B2D42;
+      --text-muted: #5F657A;
     }
 
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
       -webkit-tap-highlight-color: transparent;
-    }
-
-    html {
-      scroll-behavior: smooth;
     }
 
     body {
-      font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
-      color: var(--ink);
-      background: linear-gradient(180deg, var(--pink-bg) 0%, #FFFFFF 50%, var(--mint-bg) 100%);
-      background-attachment: fixed;
-      min-height: 100vh;
+      font-family: 'Nunito', sans-serif;
       line-height: 1.55;
+      color: var(--text-main);
+      background: linear-gradient(155deg, #FFF6F9 0%, #F2FBF7 100%);
+      min-height: 100vh;
+      margin: 0;
       overflow-x: hidden;
-      display: flex;
-      justify-content: center;
     }
 
-    h1, h2, h3, h4, .font-fredoka {
-      font-family: 'Fredoka', 'Nunito', sans-serif;
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
     }
 
-    button {
-      font-family: inherit;
-      cursor: pointer;
-      touch-action: manipulation;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    /* Pastikan klik/tap di ikon atau teks selalu tepat mengenai tombol */
-    button svg,
-    button * {
-      pointer-events: none;
-    }
-
-    /* ============================================================
-       DEKORASI LATAR PASTEL (100% NON-INTERAKTIF)
-       ============================================================ */
-    .bg-decor {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 0;
-    }
-
-    .bg-blob {
-      position: absolute;
-      border-radius: 999px;
-      opacity: 0.45;
-      pointer-events: none;
-    }
-
-    .bg-blob.b1 { width: 150px; height: 150px; background: #FBD6E2; top: -30px; left: -40px; }
-    .bg-blob.b2 { width: 120px; height: 120px; background: #D7F2E4; top: 30%; right: -30px; }
-    .bg-blob.b3 { width: 110px; height: 110px; background: #FFF5D9; bottom: 10%; left: -28px; }
-
-    /* ============================================================
-       APP SHELL (MOBILE-FIRST MAX 480PX)
-       ============================================================ */
-    .app-shell {
-      position: relative;
-      z-index: 1;
+    /* Bingkai ponsel rapi pada layar lebar (>= 480px) */
+    .phone-frame {
       width: 100%;
-      max-width: 480px;
+      max-width: 430px;
       min-height: 100vh;
-      background: linear-gradient(180deg, rgba(255, 243, 246, 0.96) 0%, rgba(255, 255, 255, 0.96) 48%, rgba(241, 251, 246, 0.96) 100%);
-      box-shadow: 0 0 40px rgba(181, 23, 91, 0.08);
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Halaman non-aktif WAJIB display: none !important */
-    .page {
-      display: none !important;
+      margin: 0 auto;
+      background-color: var(--bg-main);
       position: relative;
-      z-index: 2;
-      flex-direction: column;
-      min-height: 100vh;
-      padding: 0 16px;
-    }
-
-    .page.active {
-      display: flex !important;
-      animation: pageFade 0.22s ease;
-    }
-
-    .page-content {
-      flex: 1 0 auto;
-      padding-bottom: 16px;
-    }
-
-    @keyframes pageFade {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ============================================================
-       HEADER SUB-HALAMAN & TOMBOL ← MENU BESAR
-       ============================================================ */
-    .sub-header {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin: 0 -16px 16px;
-      padding: 12px 14px;
-      background: rgba(255, 255, 255, 0.96);
-      border-bottom: 2px solid var(--pink-soft);
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 480px) {
+      body {
+        padding: 20px 12px;
+      }
+      .phone-frame {
+        min-height: calc(100vh - 40px);
+        border-radius: 28px;
+        border: 1px solid #F5DCE6;
+        box-shadow: 0 20px 45px -15px rgba(168, 18, 75, 0.14), 0 4px 14px -4px rgba(43, 45, 66, 0.06);
+      }
+    }
+
+    /* Dekorasi latar sangat halus (z-0, tidak mengganggu konten) */
+    .bg-dots-subtle {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(rgba(244, 147, 181, 0.18) 1.5px, transparent 1.5px),
+        radial-gradient(circle at 88% 12%, rgba(30, 155, 138, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 12% 88%, rgba(244, 147, 181, 0.12) 0%, transparent 42%);
+      background-size: 24px 24px, 100% 100%, 100% 100%;
+      opacity: 0.7;
+    }
+
+    /* Kartu putih pastel rapi & simetris */
+    .g-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-soft);
+      border-bottom: 4px solid var(--shadow-soft);
+      border-radius: 24px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .g-card-interactive:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    /* Tombol utama 3D tactile berry */
+    .btn-berry {
+      background: var(--berry);
+      color: #FFFFFF;
+      font-family: 'Fredoka', sans-serif;
+      border-radius: 9999px;
+      border-bottom: 4px solid var(--berry-lip);
+      transition: transform 0.12s ease, background-color 0.12s ease, border-bottom-width 0.12s ease;
+    }
+    .btn-berry:hover {
+      background: var(--berry-dark);
+    }
+    .btn-berry:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+    .btn-berry:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Tombol sekunder outline pink lembut */
+    .btn-outline-pink {
+      background: #FFFFFF;
+      color: var(--berry);
+      font-family: 'Fredoka', sans-serif;
+      border: 2px solid #F4B8CD;
+      border-radius: 9999px;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+    .btn-outline-pink:hover {
+      background: #FFF3F7;
+    }
+    .btn-outline-pink:active {
+      transform: scale(0.98);
+    }
+
+    /* Header sticky konsisten */
+    .sticky-header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      box-shadow: 0 4px 14px -8px rgba(181, 23, 91, 0.14);
+      z-index: 30;
+      background: rgba(255, 247, 250, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1.5px solid #F7DCE6;
     }
 
-    .btn-header-back {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 50px;
-      padding: 10px 20px;
-      border-radius: 999px;
-      background: var(--pink-bg);
-      border: 2px solid var(--pink-border);
-      color: var(--berry);
-      font-family: 'Fredoka', sans-serif;
-      font-size: 16px;
-      font-weight: 600;
-      box-shadow: 0 3px 0 var(--pink-border);
-      flex-shrink: 0;
-      transition: transform 0.1s ease, background-color 0.12s ease;
-    }
-
-    .btn-header-back:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 var(--pink-border);
-    }
-
-    .sub-header-title {
-      flex: 1;
-      text-align: right;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--ink);
-      white-space: nowrap;
+    /* Foto profil potret rapi (3:4) */
+    .profile-portrait {
+      width: 156px;
+      height: 192px;
+      border-radius: 24px;
       overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* ============================================================
-       KARTU & TOMBOL UMUM
-       ============================================================ */
-    .card {
-      background: #FFFFFF;
-      border: 2px solid var(--pink-soft);
-      border-radius: var(--radius-card);
-      box-shadow: var(--card-shadow);
-      padding: 18px;
-      margin-bottom: 14px;
-    }
-
-    .card-mint {
-      border-color: var(--mint-border);
-      background: linear-gradient(180deg, #FFFFFF 0%, #F4FCF8 100%);
-    }
-
-    .card-cream {
-      border-color: var(--cream-border);
-      background: linear-gradient(180deg, #FFFFFF 0%, #FFFCF2 100%);
-    }
-
-    .btn-berry {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      min-height: 56px;
-      padding: 13px 20px;
-      border: none;
-      border-radius: 999px;
-      background: linear-gradient(180deg, #CB1D68 0%, var(--berry) 100%);
-      color: #FFFFFF;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 17px;
-      font-weight: 600;
-      letter-spacing: 0.2px;
-      box-shadow: 0 5px 0 var(--berry-dark), 0 10px 20px -8px rgba(181, 23, 91, 0.38);
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
-    }
-
-    .btn-berry:active:not(:disabled) {
-      transform: translateY(3px);
-      box-shadow: 0 2px 0 var(--berry-dark);
-    }
-
-    .btn-berry:disabled {
-      background: linear-gradient(180deg, #4AB088 0%, var(--mint-accent) 100%);
-      box-shadow: 0 4px 0 #267557;
-      cursor: default;
-      opacity: 0.96;
-    }
-
-    .btn-outline-pink {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      min-height: 52px;
-      padding: 12px 18px;
-      border-radius: 999px;
-      background: #FFFFFF;
-      border: 2px solid var(--pink-border);
-      color: var(--berry);
-      font-family: 'Fredoka', sans-serif;
-      font-size: 15.5px;
-      font-weight: 600;
-      box-shadow: 0 3px 0 var(--pink-soft);
-      transition: transform 0.1s ease, background-color 0.12s ease;
-    }
-
-    .btn-outline-pink:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 var(--pink-soft);
-    }
-
-    .btn-mint {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      min-height: 52px;
-      padding: 12px 18px;
-      border: none;
-      border-radius: 999px;
-      background: linear-gradient(180deg, #46B087 0%, var(--mint-accent) 100%);
-      color: #FFFFFF;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 16px;
-      font-weight: 600;
-      box-shadow: 0 4px 0 #257053;
-      transition: transform 0.1s ease;
-    }
-
-    .btn-mint:active {
-      transform: translateY(2px);
-      box-shadow: 0 2px 0 #257053;
-    }
-
-    .btn-back-bottom {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      min-height: 54px;
-      padding: 13px 20px;
-      margin-top: 6px;
-      margin-bottom: 12px;
-      border-radius: 999px;
-      background: #FFFFFF;
-      border: 2.5px solid var(--pink-border);
-      color: var(--berry);
-      font-family: 'Fredoka', sans-serif;
-      font-size: 16.5px;
-      font-weight: 600;
-      box-shadow: 0 4px 0 var(--pink-soft);
-      transition: transform 0.1s ease, background-color 0.12s ease;
-    }
-
-    .btn-back-bottom:active {
-      transform: translateY(2px);
-      box-shadow: 0 2px 0 var(--pink-soft);
-    }
-
-    /* Footer: RELATIVE, margin-top: auto, tidak pernah menutupi tombol */
-    .app-footer {
-      position: relative;
-      margin: auto -16px 0;
-      padding: 13px 16px;
-      background: #FDEEF4;
-      border-top: 1.5px solid var(--pink-soft);
-      text-align: center;
-      font-family: 'Nunito', sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1.5;
-      color: var(--footer-ink);
-    }
-
-    /* ============================================================
-       HALAMAN 1: SPLASH SCREEN
-       ============================================================ */
-    .splash-wrap {
-      padding-top: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .splash-svg-wrap {
-      width: 100%;
-      max-width: 280px;
-      margin: 0 auto 10px;
-      pointer-events: none;
-    }
-
-    .splash-card {
-      width: 100%;
-      background: #FFFFFF;
-      border: 2.5px solid var(--pink-border);
-      border-radius: 28px;
-      box-shadow: 0 7px 0 var(--pink-soft), 0 18px 34px -14px rgba(181, 23, 91, 0.18);
-      padding: 24px 20px;
-      text-align: center;
-    }
-
-    .splash-title {
-      font-size: 29px;
-      font-weight: 700;
-      color: var(--berry);
-      line-height: 1.15;
-      margin-bottom: 10px;
-    }
-
-    .splash-sub {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 20px;
-      line-height: 1.4;
-    }
-
-    .splash-sub .teal-text {
-      color: var(--teal);
-    }
-
-    .splash-btns {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .shy-msg-box {
-      display: none;
-      margin-top: 16px;
-      padding: 12px 14px;
-      border-radius: 18px;
-      background: var(--mint-soft);
-      border: 2px solid var(--mint-border);
-      text-align: left;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .shy-msg-box.show {
-      display: flex;
-    }
-
-    .shy-msg-box p {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #1D5E44;
-      line-height: 1.4;
-    }
-
-    /* ============================================================
-       HALAMAN 2: MENU UTAMA
-       ============================================================ */
-    .menu-header {
-      padding: 18px 2px 10px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .menu-title-main {
-      font-size: 27px;
-      font-weight: 700;
-      color: var(--berry);
-      line-height: 1.15;
-    }
-
-    .menu-greeting {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      margin-bottom: 14px;
-      line-height: 1.45;
-    }
-
-    .status-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .status-pill {
-      padding: 8px 6px;
-      border-radius: 16px;
-      text-align: center;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      border: 1.5px solid transparent;
-    }
-
-    .pill-xp { background: var(--cream-soft); border-color: var(--cream-border); color: #946000; }
-    .pill-streak { background: var(--pink-bg); border-color: var(--pink-soft); color: var(--berry); }
-    .pill-stiker { background: var(--mint-soft); border-color: var(--mint-border); color: #1E6D50; }
-
-    .menu-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .menu-card {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 14px 15px;
-      text-align: left;
-      background: #FFFFFF;
-      border: 2px solid var(--pink-soft);
-      border-radius: 22px;
-      box-shadow: var(--card-shadow);
-      transition: transform 0.1s ease, border-color 0.12s ease;
-    }
-
-    .menu-card:active {
-      transform: translateY(2px);
-      box-shadow: 0 2px 0 rgba(244, 166, 190, 0.25);
-    }
-
-    .menu-icon {
-      width: 58px;
-      height: 58px;
-      border-radius: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .ic-pink { background: var(--pink-bg); }
-    .ic-mint { background: var(--mint-soft); }
-    .ic-cream { background: var(--cream-soft); }
-    .ic-blue { background: #E7F5F8; }
-
-    .menu-card-body {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .menu-card-title {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 16.5px;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.25;
-      margin-bottom: 2px;
-    }
-
-    .menu-card-desc {
-      font-size: 12.8px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      line-height: 1.38;
-    }
-
-    .mini-sticker-strip {
-      background: #FFFFFF;
-      border: 1.5px solid var(--pink-soft);
-      border-radius: 18px;
-      padding: 12px;
-    }
-
-    .mini-sticker-label {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--berry);
-      margin-bottom: 8px;
-      text-align: center;
-    }
-
-    .mini-sticker-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-
-    .mini-sticker-slot {
-      padding: 6px 4px;
-      border-radius: 12px;
-      text-align: center;
-      background: #F6F4F5;
-      border: 1.5px dashed #D8CFD3;
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      filter: grayscale(1);
-      opacity: 0.72;
-    }
-
-    .mini-sticker-slot.unlocked {
-      background: var(--pink-bg);
-      border-style: solid;
-      border-color: var(--pink-border);
-      color: var(--berry);
-      filter: none;
-      opacity: 1;
-    }
-
-    /* ============================================================
-       HALAMAN 3: PROFIL PEMBUAT (FOTO STATIS 100%)
-       ============================================================ */
-    .profile-top {
-      text-align: center;
-      padding: 6px 0 14px;
-    }
-
-    .profile-photo-frame {
-      width: 100%;
-      max-width: 230px;
-      aspect-ratio: 4 / 5;
-      margin: 0 auto 14px;
-      border-radius: 22px;
-      overflow: hidden;
-      background: #FFFFFF;
       border: 4px solid #FFFFFF;
-      box-shadow: 0 0 0 2.5px var(--pink-border), 0 0 0 6px var(--mint-soft), 0 12px 24px -10px rgba(181, 23, 91, 0.22);
-      pointer-events: none;
-      user-select: none;
+      box-shadow: 0 0 0 2px #F4B8CD, 0 10px 24px -10px rgba(168, 18, 75, 0.22);
+      background: #FFF4F8;
+      margin: 0 auto;
     }
-
-    .profile-photo-frame img {
+    .profile-portrait img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center top;
+      object-position: center 20%;
       display: block;
     }
 
-    .profile-photo-fallback {
-      width: 100%;
-      height: 100%;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(145deg, var(--pink-bg) 0%, var(--mint-soft) 100%);
-      padding: 14px;
+    /* Transisi lembut antar halaman */
+    .view-enter {
+      animation: fadeUp 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .fallback-badge {
-      width: 92px;
-      height: 92px;
-      border-radius: 999px;
-      background: #FFFFFF;
-      border: 3px solid var(--pink-border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 32px;
-      font-weight: 700;
-      color: var(--berry);
-      margin-bottom: 8px;
+    /* Animasi mengambang sangat lembut untuk maskot */
+    .float-gentle {
+      animation: floatGentle 3.2s ease-in-out infinite;
     }
-
-    .profile-name {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--berry);
-      margin-bottom: 6px;
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
     }
-
-    .role-pill {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--mint-soft);
-      border: 1.5px solid var(--mint-border);
-      color: #1D6448;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .info-row {
-      padding: 10px 0;
-      border-bottom: 1.5px dashed #F1DCE4;
-    }
-
-    .info-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .info-label {
-      font-size: 11.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: var(--berry);
-      margin-bottom: 2px;
-    }
-
-    .info-value {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.45;
-    }
-
-    /* ============================================================
-       HALAMAN 4: MATERI ANEMIA & DEMONSTRASI TTD
-       ============================================================ */
-    .tab-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .tab-btn {
-      min-height: 48px;
-      padding: 8px 10px;
-      border-radius: 16px;
-      border: 2px solid var(--pink-soft);
-      background: #FFFFFF;
-      color: var(--ink-muted);
-      font-family: 'Fredoka', sans-serif;
-      font-size: 13.5px;
-      font-weight: 600;
-      line-height: 1.2;
-      transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
-    }
-
-    .tab-btn.active {
-      background: var(--berry);
-      border-color: var(--berry);
-      color: #FFFFFF;
-      box-shadow: 0 3px 0 var(--berry-dark);
-    }
-
-    .tab-panel {
-      display: none !important;
-    }
-
-    .tab-panel.active {
-      display: block !important;
-    }
-
-    .sec-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--berry);
-      margin-bottom: 8px;
-    }
-
-    .body-p {
-      font-size: 13.8px;
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 10px;
-      line-height: 1.5;
-    }
-
-    .callout-pink {
-      background: var(--pink-bg);
-      border: 1.5px solid var(--pink-border);
-      border-radius: 16px;
-      padding: 12px 14px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--berry);
-      margin: 10px 0;
-    }
-
-    .callout-mint {
-      background: var(--mint-soft);
-      border: 1.5px solid var(--mint-border);
-      border-radius: 16px;
-      padding: 12px 14px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #1A5E44;
-      margin: 10px 0;
-    }
-
-    .callout-cream {
-      background: var(--cream-soft);
-      border: 1.5px solid var(--cream-border);
-      border-radius: 16px;
-      padding: 12px 14px;
-      font-size: 13.2px;
-      font-weight: 700;
-      color: #825300;
-      margin: 10px 0;
-    }
-
-    .bullet-list {
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 13.6px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .grid-5l {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin: 10px 0;
-    }
-
-    .box-5l {
-      background: var(--cream-soft);
-      border: 1.5px solid var(--cream-border);
-      border-radius: 14px;
-      padding: 9px 11px;
-    }
-
-    .box-5l strong {
-      display: block;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 14.5px;
-      color: var(--berry);
-    }
-
-    .box-5l span {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-muted);
-    }
-
-    /* Checklist Demo TTD */
-    .progress-bar-track {
-      width: 100%;
-      height: 12px;
-      border-radius: 999px;
-      background: #E8EFEA;
-      overflow: hidden;
-      margin: 6px 0 12px;
-    }
-
-    .progress-bar-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #4AB88D 0%, var(--mint-accent) 100%);
-      transition: width 0.25s ease;
-    }
-
-    .check-btn {
-      width: 100%;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 12px;
-      border-radius: 16px;
-      border: 2px solid #E3EAE7;
-      background: #FFFFFF;
-      text-align: left;
-      margin-bottom: 8px;
-      transition: background-color 0.12s ease, border-color 0.12s ease;
-    }
-
-    .check-btn.checked {
-      background: var(--mint-soft);
-      border-color: var(--mint-accent);
-    }
-
-    .check-box-icon {
-      width: 24px;
-      height: 24px;
-      border-radius: 8px;
-      border: 2px solid #B5C4BE;
-      background: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      font-weight: 800;
-      color: #FFFFFF;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    .check-btn.checked .check-box-icon {
-      background: var(--mint-accent);
-      border-color: var(--mint-accent);
-    }
-
-    .check-text {
-      font-size: 13.4px;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.4;
-    }
-
-    /* ============================================================
-       HALAMAN 5: POST-TEST INTERAKTIF (10 SOAL)
-       ============================================================ */
-    .quiz-meta-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      margin-bottom: 4px;
-    }
-
-    .quiz-q-text {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 17.5px;
-      font-weight: 600;
-      color: var(--ink);
-      line-height: 1.38;
-      margin-bottom: 14px;
-    }
-
-    .quiz-opts {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .opt-btn {
-      width: 100%;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 12px 13px;
-      border-radius: 16px;
-      border: 2px solid #E5DFE2;
-      background: #FFFFFF;
-      text-align: left;
-      font-size: 13.8px;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.38;
-    }
-
-    .opt-letter {
-      width: 28px;
-      height: 28px;
-      border-radius: 999px;
-      background: var(--pink-bg);
-      color: var(--berry);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 13.5px;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .opt-btn.correct {
-      background: var(--mint-soft);
-      border-color: var(--mint-accent);
-      color: #16593F;
-    }
-
-    .opt-btn.correct .opt-letter {
-      background: var(--mint-accent);
-      color: #FFFFFF;
-    }
-
-    .opt-btn.wrong {
-      background: var(--wrong-bg);
-      border-color: var(--wrong-border);
-      color: var(--wrong-text);
-    }
-
-    .opt-btn.wrong .opt-letter {
-      background: var(--wrong-border);
-      color: #FFFFFF;
-    }
-
-    .opt-btn:disabled {
-      cursor: default;
-    }
-
-    .exp-box {
-      display: none;
-      border-radius: 16px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      font-size: 13.2px;
-      font-weight: 700;
-      line-height: 1.45;
-    }
-
-    .exp-box.show { display: block; }
-    .exp-box.ok { background: var(--mint-soft); border: 1.5px solid var(--mint-border); color: #195E44; }
-    .exp-box.bad { background: var(--wrong-bg); border: 1.5px solid var(--wrong-border); color: var(--wrong-text); }
-
-    .score-big-box {
-      text-align: center;
-      padding: 16px 12px;
-      border-radius: 20px;
-      background: linear-gradient(180deg, #FFF7FA 0%, #FFFFFF 100%);
-      border: 2px solid var(--pink-soft);
-      margin-bottom: 14px;
-    }
-
-    .score-big-num {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 52px;
-      font-weight: 700;
-      color: var(--berry);
-      line-height: 1;
-    }
-
-    .score-cat-pill {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 6px 16px;
-      border-radius: 999px;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 14.5px;
-      font-weight: 600;
-    }
-
-    .result-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .result-cell {
-      padding: 10px;
-      border-radius: 16px;
-      text-align: center;
-      border: 1.5px solid var(--pink-soft);
-      background: #FFFFFF;
-    }
-
-    .result-cell strong {
-      display: block;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 20px;
-      color: var(--berry);
-    }
-
-    .result-cell span {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink-muted);
-    }
-
-    /* ============================================================
-       HALAMAN 6: PANDUAN, SKOR & STIKER
-       ============================================================ */
-    .cat-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 12px;
-      border-radius: 14px;
-      margin-bottom: 8px;
-      font-size: 13.5px;
-      font-weight: 700;
-    }
-
-    .cat-good { background: var(--mint-soft); border: 1.5px solid var(--mint-border); color: #195E44; }
-    .cat-mid { background: var(--cream-soft); border: 1.5px solid var(--cream-border); color: #825300; }
-    .cat-low { background: var(--wrong-bg); border: 1.5px solid var(--wrong-border); color: var(--wrong-text); }
-
-    .sticker-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .sticker-card {
-      padding: 12px 10px;
-      border-radius: 18px;
-      text-align: center;
-      border: 2px dashed #D8CFD3;
-      background: #F8F6F7;
-      filter: grayscale(1);
-      opacity: 0.72;
-    }
-
-    .sticker-card.unlocked {
-      border-style: solid;
-      border-color: var(--pink-border);
-      background: linear-gradient(180deg, #FFFFFF 0%, var(--pink-bg) 100%);
-      filter: none;
-      opacity: 1;
-    }
-
-    .sticker-name {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-top: 6px;
-    }
-
-    .sticker-status {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      margin-top: 2px;
-    }
-
-    .sticker-card.unlocked .sticker-status {
-      color: var(--mint-accent);
-    }
-
-    /* ============================================================
-       MODAL KONFIRMASI RESET & TOAST (NON-BLOCKING)
-       ============================================================ */
-    .modal-backdrop {
-      display: none !important;
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(45, 49, 66, 0.45);
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-    }
-
-    .modal-backdrop.show {
-      display: flex !important;
-    }
-
-    .modal-box {
-      width: 100%;
-      max-width: 360px;
-      background: #FFFFFF;
-      border: 2.5px solid var(--pink-border);
-      border-radius: 26px;
-      padding: 22px 20px;
-      text-align: center;
-      box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.25);
-    }
-
-    .modal-btns {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .toast-container {
-      position: fixed;
-      left: 50%;
-      bottom: 20px;
-      transform: translateX(-50%);
-      z-index: 90;
-      width: calc(100% - 32px);
-      max-width: 400px;
-      pointer-events: none;
-      display: flex;
-      justify-content: center;
-    }
-
-    .toast {
-      display: none;
-      padding: 11px 18px;
-      border-radius: 999px;
-      background: #2D3142;
-      color: #FFFFFF;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 13.5px;
-      font-weight: 500;
-      text-align: center;
-      box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.3);
-      pointer-events: none;
-    }
-
-    .toast.show {
-      display: block;
-    }
-
-    .hidden { display: none !important; }
-    .mb-2 { margin-bottom: 8px; }
-    .mb-3 { margin-bottom: 12px; }
-    .mt-2 { margin-top: 8px; }
-    .mt-3 { margin-top: 12px; }
   </style>
 </head>
 <body>
+  <div class="phone-frame">
+    <!-- Latar titik & gradasi radial halus di layer belakang -->
+    <div class="bg-dots-subtle" aria-hidden="true"></div>
 
-  <!-- Latar Dekoratif Pastel (pointer-events: none) -->
-  <div class="bg-decor" aria-hidden="true">
-    <div class="bg-blob b1"></div>
-    <div class="bg-blob b2"></div>
-    <div class="bg-blob b3"></div>
-  </div>
+    <!-- HEADER STICKY KONSISTEN (Tampil di semua halaman selain Splash Screen) -->
+    <header id="app-header" class="hidden sticky-header px-4 py-3 flex items-center justify-between gap-2">
+      <button type="button" onclick="navigateTo('home')" class="shrink-0 px-3 py-1.5 rounded-full bg-white border border-pinkBorder text-berry text-xs font-extrabold flex items-center gap-1 hover:bg-pinkSoft active:scale-95 transition cursor-pointer">
+        <span aria-hidden="true">←</span> Menu
+      </button>
+      <h1 id="header-title" class="text-base font-bold text-ink truncate text-center flex-1">Menu Utama</h1>
+      <div id="header-right" class="shrink-0 w-[68px] flex justify-end"></div>
+    </header>
 
-  <div class="app-shell">
+    <!-- =================================================================== -->
+    <!-- HALAMAN 1 — SPLASH SCREEN                                           -->
+    <!-- =================================================================== -->
+    <section id="view-splash" class="relative z-10 flex-1 flex flex-col justify-between px-5 pt-6 pb-4 view-enter">
+      <div class="flex-1 flex flex-col items-center justify-center">
+        <!-- Ilustrasi SVG Perawat Ramah Pastel (Proporsional, Tidak Terpotong) -->
+        <div class="w-full max-w-[275px] mx-auto mb-4 float-gentle">
+          <svg class="w-full h-auto" viewBox="0 0 320 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi perawat ceria menyapa">
+            <!-- Lingkaran latar pastel pink-mint bersih -->
+            <circle cx="132" cy="138" r="96" fill="#FFEAF1" />
+            <circle cx="204" cy="128" r="80" fill="#E4F8EF" />
 
-    <!-- ============================================================
-         1. HALAMAN SPLASH (#page-splash)
-         ============================================================ -->
-    <section id="page-splash" class="page active">
-      <div class="page-content splash-wrap">
-        <div class="splash-svg-wrap">
-          <svg width="100%" viewBox="0 0 320 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi perawat GenSehat">
-            <path d="M52 128C42 74 96 28 162 34C228 40 278 88 270 152C262 216 208 242 146 238C84 234 62 182 52 128Z" fill="#FBD6E2" opacity="0.65"/>
-            <path d="M196 42C242 46 284 82 280 132C276 182 238 206 198 198C158 190 150 38 196 42Z" fill="#E8F7EF"/>
-            <path d="M58 198C34 180 28 148 44 128C60 144 68 172 58 198Z" fill="#9FD7BF"/>
-            <path d="M262 184C284 166 290 134 274 114C258 130 250 158 262 184Z" fill="#9FD7BF"/>
-            <path d="M74 62C74 56 82 54 84 60C86 54 94 56 94 62C94 69 84 74 84 74C84 74 74 69 74 62Z" fill="#F4A6BE"/>
-            <path d="M242 62L245 70L253 73L245 76L242 84L239 76L231 73L239 70L242 62Z" fill="#F3D17A"/>
-            <ellipse cx="160" cy="102" rx="46" ry="48" fill="#5D4037"/>
-            <path d="M204 150C220 134 236 114 244 106C250 100 258 106 252 116C246 126 230 150 214 166Z" fill="#FFD9C2"/>
-            <circle cx="249" cy="102" r="9" fill="#FFD9C2"/>
-            <path d="M110 152L92 202L122 210L134 166Z" fill="#FBD6E2"/>
-            <path d="M118 146C118 134 138 130 160 130C182 130 202 134 202 146L212 228H108L118 146Z" fill="#FBD6E2"/>
-            <path d="M140 132L160 154L180 132L172 128L160 142L148 128Z" fill="#FFFFFF"/>
-            <path d="M132 60C132 50 188 50 188 60L184 72H136L132 60Z" fill="#FFFFFF" stroke="#F4A6BE" stroke-width="2"/>
-            <path d="M157 55H163V67H157Z M154 58H166V64H154Z" fill="#B5175B"/>
-            <rect x="150" y="120" width="20" height="18" rx="8" fill="#FFD9C2"/>
-            <ellipse cx="160" cy="100" rx="34" ry="33" fill="#FFE0CC"/>
-            <path d="M126 96C128 72 148 66 164 68C180 70 192 82 194 96C184 84 170 82 156 86C144 90 134 92 126 96Z" fill="#5D4037"/>
-            <circle cx="147" cy="102" r="3.6" fill="#3E2723"/>
-            <circle cx="173" cy="102" r="3.6" fill="#3E2723"/>
-            <ellipse cx="139" cy="110" rx="6" ry="3.4" fill="#F4A6BE" opacity="0.6"/>
-            <ellipse cx="181" cy="110" rx="6" ry="3.4" fill="#F4A6BE" opacity="0.6"/>
-            <path d="M151 112C155 119 165 119 169 112" stroke="#B5175B" stroke-width="2.8" stroke-linecap="round"/>
-            <path d="M138 136C136 162 142 180 160 180C178 180 184 162 182 136" stroke="#3A9E78" stroke-width="5" stroke-linecap="round" fill="none"/>
-            <circle cx="160" cy="182" r="7" fill="#FFFFFF" stroke="#3A9E78" stroke-width="3.5"/>
-            <rect x="86" y="164" width="52" height="62" rx="8" fill="#3A9E78"/>
-            <rect x="92" y="172" width="40" height="48" rx="4" fill="#FFFFFF"/>
-            <rect x="102" y="160" width="20" height="10" rx="4" fill="#E5A000"/>
-            <path d="M112 184C112 184 103 194 103 200C103 205 107 209 112 209C117 209 121 205 121 200C121 194 112 184 112 184Z" fill="#E5396B"/>
+            <!-- Sanggul & rambut -->
+            <circle cx="114" cy="70" r="22" fill="#5D3A33" />
+            <path d="M108 78C108 42 132 24 162 24C192 24 214 42 214 78C214 102 200 120 180 126H138C120 118 108 100 108 78Z" fill="#6D453C" />
+
+            <!-- Leher & seragam pink pastel -->
+            <rect x="148" y="114" width="28" height="24" rx="10" fill="#FBD5BE" />
+            <path d="M100 248L110 158C113 138 130 128 162 128C194 128 211 138 214 158L224 248H100Z" fill="#F6AEC7" />
+            <path d="M138 128L162 170L186 128" fill="#FBD5BE" />
+            <path d="M134 128L162 176L190 128" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M162 176V248" stroke="#FFFFFF" stroke-width="3.5" />
+
+            <!-- Lengan kanan melambai lembut -->
+            <path d="M210 162C236 156 254 142 264 118" stroke="#FBD5BE" stroke-width="22" stroke-linecap="round" />
+            <circle cx="268" cy="110" r="14" fill="#FBD5BE" />
+            <path d="M256 105L248 90" stroke="#FBD5BE" stroke-width="6.5" stroke-linecap="round" />
+            <path d="M263 97L262 78" stroke="#FBD5BE" stroke-width="6.5" stroke-linecap="round" />
+            <path d="M272 97L277 79" stroke="#FBD5BE" stroke-width="6.5" stroke-linecap="round" />
+            <path d="M279 103L289 88" stroke="#FBD5BE" stroke-width="6.5" stroke-linecap="round" />
+
+            <!-- Wajah ramah -->
+            <ellipse cx="162" cy="84" rx="40" ry="44" fill="#FDE2CC" />
+            <circle cx="122" cy="86" r="8.5" fill="#FBD5BE" />
+            <circle cx="202" cy="86" r="8.5" fill="#FBD5BE" />
+            <path d="M122 72C130 40 154 30 180 34C198 37 208 50 208 68C196 54 182 46 164 48C146 50 132 58 122 72Z" fill="#6D453C" />
+            <path d="M138 68C143 64 150 64 154 67" stroke="#5D3A33" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M170 67C174 64 181 64 186 68" stroke="#5D3A33" stroke-width="2.6" stroke-linecap="round" />
+            <ellipse cx="146" cy="82" rx="6" ry="7.5" fill="#3B231C" />
+            <circle cx="148" cy="79" r="2.2" fill="#FFFFFF" />
+            <ellipse cx="178" cy="82" rx="6" ry="7.5" fill="#3B231C" />
+            <circle cx="180" cy="79" r="2.2" fill="#FFFFFF" />
+            <ellipse cx="134" cy="95" rx="7.5" ry="4.2" fill="#F7A7BF" opacity="0.65" />
+            <ellipse cx="190" cy="95" rx="7.5" ry="4.2" fill="#F7A7BF" opacity="0.65" />
+            <path d="M150 98C155 109 169 109 174 98Z" fill="#D44A75" />
+            <path d="M153 99H171C170 102.5 154 102.5 153 99Z" fill="#FFFFFF" />
+
+            <!-- Stetoskop hijau mint -->
+            <path d="M136 128C128 158 128 188 148 196" stroke="#1E9B8A" stroke-width="5.5" stroke-linecap="round" />
+            <path d="M188 128C196 150 200 168 200 180" stroke="#1E9B8A" stroke-width="5.5" stroke-linecap="round" />
+            <circle cx="200" cy="187" r="9.5" fill="#E5F4F7" stroke="#1E9B8A" stroke-width="3" />
+            <circle cx="200" cy="187" r="4" fill="#1E9B8A" />
+
+            <!-- Clipboard berbingkai hijau mint dengan ikon tetes darah -->
+            <g transform="rotate(-8 118 208)">
+              <rect x="76" y="162" width="76" height="90" rx="12" fill="#1E9B8A" />
+              <rect x="84" y="174" width="60" height="70" rx="7" fill="#FFF7FA" />
+              <rect x="100" y="155" width="28" height="14" rx="4" fill="#CBD5E1" stroke="#475569" stroke-width="1.8" />
+              <path d="M114 192C114 192 102 206 102 215C102 221.6 107.4 227 114 227C120.6 227 126 221.6 126 215C126 206 114 192 114 192Z" fill="#E13C7A" />
+              <circle cx="110" cy="214" r="1.9" fill="#FFFFFF" />
+              <circle cx="118" cy="214" r="1.9" fill="#FFFFFF" />
+              <path d="M111 219.5C112.8 221.5 115.2 221.5 117 219.5" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" />
+            </g>
+
+            <!-- Tangan kiri memeluk clipboard -->
+            <path d="M108 164C86 178 78 204 98 222C108 230 124 228 134 218" stroke="#FBD5BE" stroke-width="18" stroke-linecap="round" fill="none" />
           </svg>
         </div>
 
-        <div class="splash-card">
-          <h1 class="splash-title">HALLO GENSEHAT!</h1>
-          <p class="splash-sub">Kamu siap untuk belajar tentang <span class="teal-text">GenSehat</span>?</p>
+        <!-- Kartu Utama Pembuka -->
+        <div class="w-full bg-white rounded-[28px] border-2 border-pinkOutline p-6 text-center shadow-sm">
+          <h1 class="text-[28px] leading-tight font-bold text-berry tracking-tight">
+            HALLO GENSEHAT!
+          </h1>
+          <p class="mt-2 text-[15px] font-semibold text-inkMuted leading-relaxed">
+            Kamu siap untuk belajar tentang
+            <span class="text-teal font-extrabold">ANEMIA &amp; TTD</span>?
+          </p>
 
-          <div class="splash-btns">
-            <button type="button" id="btn-start-app" class="btn-berry">SIAP DONG!</button>
-            <button type="button" id="btn-shy" class="btn-outline-pink">Hmm, masih malu-malu...</button>
+          <!-- Pesan ramah Hema saat tombol malu-malu diklik -->
+          <div id="splash-shy-box" class="hidden mt-4 p-3.5 rounded-2xl bg-pinkSoft border border-pinkBorder text-left flex items-center gap-3">
+            <div class="shrink-0" aria-hidden="true">
+              <svg width="40" height="40" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="30" cy="30" r="28" fill="#FFFFFF" stroke="#FAD6E2" stroke-width="2" />
+                <path d="M30 12C30 12 15 28 15 37C15 45.3 21.7 51 30 51C38.3 51 45 45.3 45 37C45 28 30 12 30 12Z" fill="#EC4E83" />
+                <circle cx="24.5" cy="35.5" r="2.3" fill="#2B2D42" />
+                <circle cx="35.5" cy="35.5" r="2.3" fill="#2B2D42" />
+                <path d="M26.5 41C28 43.2 32 43.2 33.5 41" stroke="#2B2D42" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <p class="text-[13px] font-bold text-berry leading-snug">
+              Tenang ya! Aku Hema siap nemenin kamu belajar pelan-pelan dengan seru dan santai.
+            </p>
           </div>
 
-          <div id="shy-box" class="shy-msg-box">
-            <svg width="44" height="44" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0;">
-              <path d="M32 6C32 6 12 28 12 41C12 52.0457 20.9543 60 32 60C43.0457 60 52 52.0457 52 41C52 28 32 6 32 6Z" fill="#E5396B"/>
-              <path d="M23 30C20 35 19 41 21 45" stroke="#FFC1D3" stroke-width="3" stroke-linecap="round"/>
-              <circle cx="25" cy="40" r="2.8" fill="#2D3142"/>
-              <circle cx="39" cy="40" r="2.8" fill="#2D3142"/>
-              <path d="M27 46C29.5 49 34.5 49 37 46" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+          <div class="mt-5 flex flex-col gap-3">
+            <button type="button" onclick="navigateTo('home')" class="btn-berry w-full py-3.5 px-5 text-[17px] font-bold tracking-wide cursor-pointer">
+              SIAP DONG!
+            </button>
+            <button type="button" id="btn-shy" onclick="toggleShyMessage()" class="btn-outline-pink w-full py-3 px-5 text-[14.5px] font-semibold cursor-pointer">
+              Hmm, masih malu-malu...
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer tipis rapi -->
+      <footer class="pt-5 text-center text-[11.5px] font-semibold text-inkMuted leading-snug">
+        GenSehat · SMK Batik 2 Surakarta · Universitas Sahid Surakarta 2026
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- HALAMAN 2 — MENU UTAMA                                              -->
+    <!-- =================================================================== -->
+    <main id="view-home" class="hidden relative z-10 flex-1 flex flex-col justify-between px-4 pt-5 pb-4 view-enter">
+      <div class="flex flex-col gap-4">
+        <!-- Baris Judul Bersih + 2 Chip Status Sejajar -->
+        <div class="flex items-center justify-between gap-2">
+          <h1 class="text-[26px] font-bold text-berry leading-none">Menu Utama</h1>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span id="chip-xp" class="px-2.5 py-1 rounded-full bg-creamSoft border border-[#F5DDA9] text-[11.5px] font-extrabold text-ink">XP: 0</span>
+            <span id="chip-sticker" class="px-2.5 py-1 rounded-full bg-mintSoft border border-[#BCEBD6] text-[11.5px] font-extrabold text-teal">Stiker: 0/4</span>
+          </div>
+        </div>
+
+        <!-- Baris Sambutan Maskot Hema -->
+        <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/80 border border-pinkBorder">
+          <div class="shrink-0 w-[52px] h-[52px]" aria-hidden="true">
+            <svg width="52" height="52" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="30" fill="#FFEAF1" stroke="#FAD6E2" stroke-width="2" />
+              <path d="M32 12C32 12 16 29 16 39C16 47.8 23.2 54 32 54C40.8 54 48 47.8 48 39C48 29 32 12 32 12Z" fill="#EC4E83" stroke="#2B2D42" stroke-width="2.4" stroke-linejoin="round" />
+              <circle cx="26" cy="37" r="2.6" fill="#2B2D42" />
+              <circle cx="26.8" cy="36.2" r="0.9" fill="#FFFFFF" />
+              <circle cx="38" cy="37" r="2.6" fill="#2B2D42" />
+              <circle cx="38.8" cy="36.2" r="0.9" fill="#FFFFFF" />
+              <ellipse cx="21.5" cy="42" rx="3.2" ry="2" fill="#FFB3CB" />
+              <ellipse cx="42.5" cy="42" rx="3.2" ry="2" fill="#FFB3CB" />
+              <path d="M28 43.5C29.5 46 34.5 46 36 43.5" stroke="#2B2D42" stroke-width="2.2" stroke-linecap="round" />
             </svg>
-            <p>Nggak apa-apa kok! Kita belajar santai bareng Hema, tinggal ketuk <strong>SIAP DONG!</strong> kapan saja ya 💪</p>
           </div>
-        </div>
-      </div>
-
-      <footer class="app-footer">
-        GenSehat · SMK Batik 2 Surakarta ·<br />
-        Vivi Prinia Sari, Universitas Sahid Surakarta 2026
-      </footer>
-    </section>
-
-    <!-- ============================================================
-         2. HALAMAN MENU UTAMA (#page-menu)
-         ============================================================ -->
-    <section id="page-menu" class="page">
-      <div class="page-content">
-        <div class="menu-header">
-          <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0;">
-            <path d="M32 6C32 6 12 28 12 41C12 52.0457 20.9543 60 32 60C43.0457 60 52 52.0457 52 41C52 28 32 6 32 6Z" fill="#E5396B"/>
-            <path d="M23 30C20 35 19 41 21 45" stroke="#FFC1D3" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="25" cy="40" r="2.8" fill="#2D3142"/>
-            <circle cx="39" cy="40" r="2.8" fill="#2D3142"/>
-            <ellipse cx="20" cy="44" rx="3.4" ry="2" fill="#FFC1D3"/>
-            <ellipse cx="44" cy="44" rx="3.4" ry="2" fill="#FFC1D3"/>
-            <path d="M27 46C29.5 49 34.5 49 37 46" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-          </svg>
-          <div>
-            <h1 class="menu-title-main">Menu Utama</h1>
-          </div>
-        </div>
-        <p class="menu-greeting">Halo! Aku Hema, temanmu belajar. Pilih petualanganmu, lalu kumpulkan semua stiker ya.</p>
-
-        <div class="status-strip">
-          <div class="status-pill pill-xp">⭐ <span id="stat-xp">0</span> XP</div>
-          <div class="status-pill pill-streak">🔥 <span id="stat-streak">0</span> Streak</div>
-          <div class="status-pill pill-stiker">🎁 <span id="stat-stickers">0</span>/4 Stiker</div>
-        </div>
-
-        <div class="menu-list">
-          <button type="button" id="card-go-profil" class="menu-card">
-            <div class="menu-icon ic-pink">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#B5175B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="5" width="18" height="14" rx="3"/>
-                <circle cx="9" cy="11" r="2"/>
-                <path d="M6.5 16c.5-1.5 1.5-2 2.5-2s2 .5 2.5 2"/>
-                <line x1="14" y1="10" x2="18" y2="10"/>
-                <line x1="14" y1="14" x2="17" y2="14"/>
-              </svg>
-            </div>
-            <div class="menu-card-body">
-              <div class="menu-card-title">Profil Pembuat</div>
-              <div class="menu-card-desc">Kenalan dengan peneliti dan tujuan penelitian.</div>
-            </div>
-          </button>
-
-          <button type="button" id="card-go-materi" class="menu-card">
-            <div class="menu-icon ic-mint">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3A9E78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/>
-                <path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>
-                <path d="M12 2l1 2 2 .5-1.5 1.5.4 2-1.9-1-1.9 1 .4-2L9 4.5 11 4z" fill="#F4A6BE" stroke="none"/>
-              </svg>
-            </div>
-            <div class="menu-card-body">
-              <div class="menu-card-title">Materi Anemia &amp; GenSehat</div>
-              <div class="menu-card-desc">Konsep, tanda gejala, dan demonstrasi TTD.</div>
-            </div>
-          </button>
-
-          <button type="button" id="card-go-quiz" class="menu-card">
-            <div class="menu-icon ic-cream">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#E5A000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="#FFE7B3"/>
-                <path d="M9.5 12.5l1.8 1.8 3.6-3.8" stroke="#B5175B" stroke-width="2.2"/>
-              </svg>
-            </div>
-            <div class="menu-card-body">
-              <div class="menu-card-title">Post-Test Interaktif GenSehat</div>
-              <div class="menu-card-desc">Main, kumpulkan XP &amp; streak, raih badge.</div>
-            </div>
-          </button>
-
-          <button type="button" id="card-go-panduan" class="menu-card">
-            <div class="menu-icon ic-blue">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2E8B67" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="4" y="3" width="13" height="18" rx="3" fill="#EBF8F5"/>
-                <line x1="8" y1="8" x2="13" y2="8"/>
-                <line x1="8" y1="12" x2="13" y2="12"/>
-                <circle cx="17.5" cy="17.5" r="4" fill="#FFFFFF" stroke="#B5175B" stroke-width="2"/>
-                <path d="M16 17.5l1.1 1.1 2.2-2.2" stroke="#B5175B" stroke-width="2"/>
-              </svg>
-            </div>
-            <div class="menu-card-body">
-              <div class="menu-card-title">Panduan Singkat &amp; Kategori Skor</div>
-              <div class="menu-card-desc">Cara memakai media dan arti skormu.</div>
-            </div>
-          </button>
-        </div>
-
-        <div class="mini-sticker-strip">
-          <div class="mini-sticker-label">Koleksi Stiker Hema</div>
-          <div id="mini-sticker-row" class="mini-sticker-row"></div>
-        </div>
-      </div>
-
-      <footer class="app-footer">
-        GenSehat · SMK Batik 2 Surakarta ·<br />
-        Vivi Prinia Sari, Universitas Sahid Surakarta 2026
-      </footer>
-    </section>
-
-    <!-- ============================================================
-         3. HALAMAN PROFIL PEMBUAT (#page-profil)
-         ============================================================ -->
-    <section id="page-profil" class="page">
-      <header class="sub-header">
-        <button type="button" class="btn-header-back" data-go="menu">← Menu</button>
-        <div class="sub-header-title">Profil Pembuat</div>
-      </header>
-
-      <div class="page-content">
-        <div class="card">
-          <div class="profile-top">
-            <div class="profile-photo-frame">
-              <img id="profile-img" src="90036.jpg" alt="Foto Profil Vivi Prinia Sari" />
-              <div id="profile-fallback" class="profile-photo-fallback">
-                <div class="fallback-badge">VPS</div>
-                <div class="font-fredoka" style="font-size:14px;color:#63687A;">Vivi Prinia Sari</div>
-              </div>
-            </div>
-            <h2 class="profile-name">Vivi Prinia Sari</h2>
-            <span class="role-pill">Mahasiswa Sarjana Keperawatan</span>
-          </div>
-
-          <div class="info-row">
-            <div class="info-label">Nama</div>
-            <div class="info-value">Vivi Prinia Sari</div>
-          </div>
-          <div class="info-row">
-            <div class="info-label">NIM</div>
-            <div class="info-value">202612204</div>
-          </div>
-          <div class="info-row">
-            <div class="info-label">Program Studi</div>
-            <div class="info-value">Sarjana Keperawatan, Fakultas Sains, Teknologi dan Kesehatan, Universitas Sahid Surakarta (2026)</div>
-          </div>
-          <div class="info-row">
-            <div class="info-label">Judul</div>
-            <div class="info-value">GenSehat: Demonstrasi pentingnya minum tablet tambah darah bagi remaja putri.</div>
-          </div>
-          <div class="info-row">
-            <div class="info-label">Lokasi Sasaran</div>
-            <div class="info-value">SMK Batik 2 Surakarta — Jl. Sere I, Pajang, Kec. Laweyan, Kota Surakarta, Jawa Tengah 57146</div>
-          </div>
-        </div>
-
-        <button type="button" id="btn-kenalan" class="btn-berry mb-2">Tandai Sudah Berkenalan (+20 XP)</button>
-        <button type="button" class="btn-back-bottom" data-go="menu">← Kembali ke Menu Utama</button>
-      </div>
-
-      <footer class="app-footer">
-        GenSehat · SMK Batik 2 Surakarta ·<br />
-        Vivi Prinia Sari, Universitas Sahid Surakarta 2026
-      </footer>
-    </section>
-
-    <!-- ============================================================
-         4. HALAMAN MATERI ANEMIA & DEMONSTRASI TTD (#page-materi)
-         ============================================================ -->
-    <section id="page-materi" class="page">
-      <header class="sub-header">
-        <button type="button" class="btn-header-back" data-go="menu">← Menu</button>
-        <div class="sub-header-title">Materi GenSehat</div>
-      </header>
-
-      <div class="page-content">
-        <div class="tab-grid">
-          <button type="button" class="tab-btn active" data-tab="tab-1">Mengenal Anemia</button>
-          <button type="button" class="tab-btn" data-tab="tab-2">Tanda &amp; Dampak</button>
-          <button type="button" class="tab-btn" data-tab="tab-3">Pentingnya TTD</button>
-          <button type="button" class="tab-btn" data-tab="tab-4">Demo TTD</button>
-        </div>
-
-        <!-- Tab 1 -->
-        <div id="tab-1" class="tab-panel active">
-          <div class="card">
-            <h2 class="sec-title">Mengenal Anemia</h2>
-            <p class="body-p">Anemia adalah kondisi ketika kadar hemoglobin (Hb) di dalam darah lebih rendah dari batas normal, sehingga suplai oksigen ke jaringan tubuh berkurang.</p>
-            <div class="callout-pink">
-              Batas Hb normal remaja putri tidak hamil menurut Kemenkes RI &amp; WHO adalah <strong>&ge; 12 g/dL</strong> (anemia jika Hb &lt; 12 g/dL).
-            </div>
-            <h3 class="sec-title mt-2" style="font-size:15.5px;">Penyebab Utama</h3>
-            <ul class="bullet-list">
-              <li>Kekurangan asupan zat besi dari makanan sehari-hari.</li>
-              <li>Kehilangan darah secara rutin setiap bulan saat menstruasi.</li>
-              <li>Pola makan kurang seimbang pada masa pertumbuhan remaja.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Tab 2 -->
-        <div id="tab-2" class="tab-panel">
-          <div class="card">
-            <h2 class="sec-title">Tanda &amp; Dampak (5L)</h2>
-            <div class="grid-5l">
-              <div class="box-5l"><strong>Lemah</strong><span>Tenaga cepat habis.</span></div>
-              <div class="box-5l"><strong>Letih</strong><span>Badan terasa berat.</span></div>
-              <div class="box-5l"><strong>Lesu</strong><span>Kurang bersemangat.</span></div>
-              <div class="box-5l"><strong>Lelah</strong><span>Capek walau istirahat.</span></div>
-              <div class="box-5l" style="grid-column: span 2;"><strong>Lunglai</strong><span>Tubuh terasa lemas tidak bertenaga.</span></div>
-            </div>
-            <ul class="bullet-list mt-2">
-              <li>Kelopak mata bagian dalam, bibir, dan wajah tampak pucat.</li>
-              <li>Sering pusing dan mata berkunang-kunang.</li>
-              <li>Dampak: turunnya konsentrasi belajar, prestasi sekolah, dan kebugaran tubuh.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Tab 3 -->
-        <div id="tab-3" class="tab-panel">
-          <div class="card">
-            <h2 class="sec-title">Pentingnya Tablet Tambah Darah (TTD)</h2>
-            <div class="callout-mint">
-              Kandungan TTD standar Kemenkes RI: <strong>60 mg zat besi elemental</strong> + <strong>0,4 mg (400 mcg) asam folat</strong>. Anjuran minum: <strong>1 tablet setiap minggu sepanjang tahun</strong> untuk remaja putri.
-            </div>
-            <ul class="bullet-list">
-              <li>Minum TTD bersama <strong>air putih</strong> atau <strong>jus jeruk</strong> kaya vitamin C agar penyerapan zat besi lebih maksimal.</li>
-              <li><strong>Hindari</strong> minum bersamaan dengan teh, kopi, atau susu karena dapat menghambat penyerapan zat besi.</li>
-              <li>Tetap rutin minum 1 tablet setiap minggu meskipun sedang menstruasi.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Tab 4 -->
-        <div id="tab-4" class="tab-panel">
-          <div class="card card-mint">
-            <h2 class="sec-title">Demo TTD (6 Langkah Interaktif)</h2>
-            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:#2E8B67;">
-              <span>Progres Checklist</span>
-              <span id="checklist-count">0/6 langkah selesai</span>
-            </div>
-            <div class="progress-bar-track">
-              <div id="checklist-bar" class="progress-bar-fill"></div>
-            </div>
-            <div id="checklist-list"></div>
-            <div class="callout-cream" style="margin-bottom:0;">
-              <strong>Tips Tenang:</strong> Mual ringan atau tinja berwarna kehitaman setelah minum TTD adalah <em>normal &amp; aman</em>. Minum setelah makan atau malam sebelum tidur untuk mengurangi mual.
-            </div>
-          </div>
-        </div>
-
-        <button type="button" id="btn-selesai-materi" class="btn-berry mb-2">Tandai Selesai Membaca (+30 XP)</button>
-        <button type="button" id="btn-lanjut-quiz" class="btn-mint mb-2">Lanjut ke Post-Test →</button>
-        <button type="button" class="btn-back-bottom" data-go="menu">← Kembali ke Menu Utama</button>
-      </div>
-
-      <footer class="app-footer">
-        GenSehat · SMK Batik 2 Surakarta ·<br />
-        Vivi Prinia Sari, Universitas Sahid Surakarta 2026
-      </footer>
-    </section>
-
-    <!-- ============================================================
-         5. HALAMAN POST-TEST INTERAKTIF (#page-quiz)
-         ============================================================ -->
-    <section id="page-quiz" class="page">
-      <header class="sub-header">
-        <button type="button" class="btn-header-back" data-go="menu">← Menu</button>
-        <div class="sub-header-title">Post-Test GenSehat</div>
-      </header>
-
-      <div class="page-content">
-        <!-- Area Soal Aktif -->
-        <div id="quiz-active-box" class="card">
-          <div class="quiz-meta-row">
-            <span id="quiz-label-num">Soal 1 / 10</span>
-            <span id="quiz-label-streak">🔥 Streak: 0</span>
-            <span id="quiz-label-score">Skor: 0</span>
-          </div>
-          <div class="progress-bar-track">
-            <div id="quiz-bar" class="progress-bar-fill" style="background: linear-gradient(90deg, #F4A6BE 0%, #B5175B 100%);"></div>
-          </div>
-
-          <h2 id="quiz-question" class="quiz-q-text"></h2>
-          <div id="quiz-options" class="quiz-opts"></div>
-          <div id="quiz-exp" class="exp-box"></div>
-
-          <button type="button" id="btn-quiz-next" class="btn-berry hidden">Soal Selanjutnya →</button>
-        </div>
-
-        <!-- Area Hasil Akhir -->
-        <div id="quiz-result-box" class="card hidden">
-          <h2 class="sec-title" style="text-align:center;">Hasil Post-Test Kamu</h2>
-          <div class="score-big-box">
-            <div id="res-score" class="score-big-num">0</div>
-            <div style="font-size:12.5px;font-weight:700;color:#63687A;">dari 100</div>
-            <div id="res-cat" class="score-cat-pill">-</div>
-          </div>
-
-          <div class="result-grid">
-            <div class="result-cell">
-              <strong id="res-benar">0</strong>
-              <span>Benar</span>
-            </div>
-            <div class="result-cell">
-              <strong id="res-salah">0</strong>
-              <span>Salah</span>
-            </div>
-          </div>
-
-          <div id="res-hema-msg" class="callout-mint" style="text-align:center;"></div>
-
-          <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">
-            <button type="button" id="btn-copy-result" class="btn-outline-pink">Salin Ringkasan Hasil</button>
-            <button type="button" id="btn-retry-quiz" class="btn-berry">Ulangi Post-Test</button>
-          </div>
-        </div>
-
-        <button type="button" class="btn-back-bottom" data-go="menu">← Kembali ke Menu Utama</button>
-      </div>
-
-      <footer class="app-footer">
-        GenSehat · SMK Batik 2 Surakarta ·<br />
-        Vivi Prinia Sari, Universitas Sahid Surakarta 2026
-      </footer>
-    </section>
-
-    <!-- ============================================================
-         6. HALAMAN PANDUAN & KATEGORI SKOR (#page-panduan)
-         ============================================================ -->
-    <section id="page-panduan" class="page">
-      <header class="sub-header">
-        <button type="button" class="btn-header-back" data-go="menu">← Menu</button>
-        <div class="sub-header-title">Panduan &amp; Skor</div>
-      </header>
-
-      <div class="page-content">
-        <div class="card">
-          <h2 class="sec-title">Panduan Singkat 4 Langkah</h2>
-          <ol class="bullet-list" style="list-style:decimal;">
-            <li>Buka <strong>Profil Pembuat</strong> dan tandai sudah berkenalan untuk membuka stiker pertama.</li>
-            <li>Pelajari keempat tab di <strong>Materi Anemia &amp; GenSehat</strong> dan centang 6 langkah Demo TTD.</li>
-            <li>Kerjakan <strong>Post-Test Interaktif GenSehat</strong> (10 soal) dan baca pembahasannya.</li>
-            <li>Salin ringkasan hasil post-test bila diperlukan dan kumpulkan keempat <strong>Stiker Hema</strong>.</li>
-          </ol>
-        </div>
-
-        <div class="card">
-          <h2 class="sec-title">Kategori Skor Post-Test</h2>
-          <div class="cat-row cat-good"><span>80 – 100</span><span>Sangat Baik</span></div>
-          <div class="cat-row cat-mid"><span>60 – 79</span><span>Baik</span></div>
-          <div class="cat-row cat-low" style="margin-bottom:0;"><span>&lt; 60</span><span>Perlu Belajar Lagi</span></div>
-        </div>
-
-        <div class="card">
-          <h2 class="sec-title">Koleksi 4 Stiker Hema</h2>
-          <div id="panduan-sticker-grid" class="sticker-grid"></div>
-        </div>
-
-        <div class="card card-mint">
-          <h3 class="sec-title" style="font-size:15.5px;">Catatan Privasi</h3>
-          <p class="body-p" style="margin-bottom:0;">
-            Foto profil mahasiswa penyusun bersifat statis dan aplikasi ini tidak menerima unggahan file dari pengunjung.
+          <p class="text-[13.5px] font-semibold text-inkMuted leading-snug">
+            Halo! Aku <span class="text-berry font-extrabold">Hema</span>, temanmu belajar. Pilih petualanganmu, lalu kumpulkan semua stiker ya.
           </p>
         </div>
 
-        <button type="button" id="btn-open-reset" class="btn-outline-pink mb-2">Reset Progres Belajar</button>
-        <button type="button" class="btn-back-bottom" data-go="menu">← Kembali ke Menu Utama</button>
+        <!-- 4 Kartu Menu Vertikal Bertumpuk -->
+        <div class="flex flex-col space-y-3.5">
+          <!-- Kartu 1: Profil Pembuat -->
+          <button type="button" onclick="navigateTo('profile')" class="g-card g-card-interactive w-full p-4 flex items-center gap-4 text-left cursor-pointer">
+            <div class="w-16 h-16 shrink-0 rounded-2xl bg-pinkSoft flex items-center justify-center">
+              <svg width="36" height="36" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="10" width="36" height="28" rx="6" fill="#FFFFFF" stroke="#2B2D42" stroke-width="2.8" />
+                <circle cx="17" cy="21" r="3.8" stroke="#2B2D42" stroke-width="2.5" />
+                <path d="M11.5 31C12.5 27.6 14.5 26 17 26C19.5 26 21.5 27.6 22.5 31" stroke="#A8124B" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M27 19H36" stroke="#A8124B" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M27 25H34" stroke="#A8124B" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M27 31H32" stroke="#2B2D42" stroke-width="2.5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-[17.5px] font-bold text-ink leading-tight">Profil Pembuat</h2>
+                <span id="menu-done-s1" class="hidden w-5 h-5 rounded-full bg-mintSoft text-teal text-xs font-extrabold flex items-center justify-center shrink-0" aria-label="Selesai">✓</span>
+              </div>
+              <p class="text-[13px] font-medium text-inkMuted leading-snug mt-0.5">Kenalan dengan peneliti dan tujuan penelitian.</p>
+            </div>
+          </button>
+
+          <!-- Kartu 2: Materi Anemia & TTD -->
+          <button type="button" onclick="navigateTo('materi')" class="g-card g-card-interactive w-full p-4 flex items-center gap-4 text-left cursor-pointer">
+            <div class="w-16 h-16 shrink-0 rounded-2xl bg-mintSoft flex items-center justify-center">
+              <svg width="36" height="36" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M24 14C20 11 12 11 8 13V37C12 35 20 35 24 38C28 35 36 35 40 37V13C36 11 28 11 24 14Z" fill="#FFFFFF" stroke="#2B2D42" stroke-width="2.8" stroke-linejoin="round" />
+                <path d="M24 14V38" stroke="#2B2D42" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M13 20H19" stroke="#1E9B8A" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M13 26H19" stroke="#1E9B8A" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M29 20H35" stroke="#1E9B8A" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M29 26H35" stroke="#1E9B8A" stroke-width="2.4" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-[17.5px] font-bold text-ink leading-tight">Materi Anemia &amp; TTD</h2>
+                <span id="menu-done-s2" class="hidden w-5 h-5 rounded-full bg-mintSoft text-teal text-xs font-extrabold flex items-center justify-center shrink-0" aria-label="Selesai">✓</span>
+              </div>
+              <p class="text-[13px] font-medium text-inkMuted leading-snug mt-0.5">Konsep, gejala 5L, dan cara minum TTD.</p>
+            </div>
+          </button>
+
+          <!-- Kartu 3: Post-Test Interaktif Anemia -->
+          <button type="button" onclick="navigateTo('quiz')" class="g-card g-card-interactive w-full p-4 flex items-center gap-4 text-left cursor-pointer">
+            <div class="w-16 h-16 shrink-0 rounded-2xl bg-creamSoft flex items-center justify-center">
+              <svg width="36" height="36" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M24 8L28.9 18L39.9 19.6L31.9 27.3L33.8 38.3L24 33.1L14.2 38.3L16.1 27.3L8.1 19.6L19.1 18L24 8Z" fill="#FFFFFF" stroke="#2B2D42" stroke-width="2.8" stroke-linejoin="round" />
+                <path d="M19.5 24.5L22.8 27.8L29.5 21" stroke="#A8124B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-[17.5px] font-bold text-ink leading-tight">Post-Test Interaktif Anemia</h2>
+                <span id="menu-done-s3" class="hidden w-5 h-5 rounded-full bg-mintSoft text-teal text-xs font-extrabold flex items-center justify-center shrink-0" aria-label="Selesai">✓</span>
+              </div>
+              <p class="text-[13px] font-medium text-inkMuted leading-snug mt-0.5">Main, kumpulkan XP &amp; streak, raih badge.</p>
+            </div>
+          </button>
+
+          <!-- Kartu 4: Panduan Singkat & Kategori Skor -->
+          <button type="button" onclick="navigateTo('guide')" class="g-card g-card-interactive w-full p-4 flex items-center gap-4 text-left cursor-pointer">
+            <div class="w-16 h-16 shrink-0 rounded-2xl bg-blueMintSoft flex items-center justify-center">
+              <svg width="36" height="36" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="7" width="22" height="30" rx="5" fill="#FFFFFF" stroke="#2B2D42" stroke-width="2.8" />
+                <path d="M16 15H26" stroke="#1E9B8A" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M16 21H26" stroke="#1E9B8A" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M16 27H22" stroke="#1E9B8A" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="32" cy="32" r="8" fill="#FFFFFF" stroke="#2B2D42" stroke-width="2.8" />
+                <path d="M28.5 32L31 34.5L35.5 29.5" stroke="#A8124B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-[17.5px] font-bold text-ink leading-tight">Panduan Singkat &amp; Kategori Skor</h2>
+                <span id="menu-done-s4" class="hidden w-5 h-5 rounded-full bg-mintSoft text-teal text-xs font-extrabold flex items-center justify-center shrink-0" aria-label="Selesai">✓</span>
+              </div>
+              <p class="text-[13px] font-medium text-inkMuted leading-snug mt-0.5">Cara memakai media dan arti skormu.</p>
+            </div>
+          </button>
+        </div>
       </div>
 
-      <footer class="app-footer">
-        GenSehat · SMK Batik 2 Surakarta ·<br />
-        Vivi Prinia Sari, Universitas Sahid Surakarta 2026
+      <!-- Footer tipis rapi -->
+      <footer class="pt-6 text-center text-[11.5px] font-semibold text-inkMuted leading-snug">
+        GenSehat · SMK Batik 2 Surakarta · Universitas Sahid Surakarta 2026
+      </footer>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- HALAMAN 3 — PROFIL PEMBUAT                                          -->
+    <!-- =================================================================== -->
+    <section id="view-profile" class="hidden relative z-10 flex-1 flex flex-col gap-4 px-4 py-5 view-enter">
+      <!-- Kartu 1: Hero Foto Profil -->
+      <div class="g-card p-6 text-center">
+        <div class="profile-portrait">
+          <img
+            id="profile-img"
+            src="90034_2.jpg"
+            alt="Foto Vivi Prinia Sari"
+            onload="handleProfileImgLoad()"
+            onerror="handleProfileImgError()"
+          />
+          <div id="profile-placeholder" class="hidden w-full h-full flex flex-col items-center justify-center p-3 text-center bg-[#FFF4F8]">
+            <div class="w-16 h-16 rounded-full bg-pinkSoft border-2 border-pinkRing flex items-center justify-center font-display text-2xl font-bold text-berry">
+              VPS
+            </div>
+            <p class="mt-2 text-[11.5px] font-bold text-inkMuted">Pasang foto profil</p>
+          </div>
+        </div>
+
+        <!-- Baris Tombol di BAWAH Bingkai Foto (Bersih, Tidak Menutupi Foto) -->
+        <input id="photo-upload-input" type="file" accept="image/*" hidden onchange="handlePhotoUpload(event)" />
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+          <button type="button" onclick="document.getElementById('photo-upload-input').click()" class="px-4 py-2 rounded-full bg-berry text-white font-display text-[13.5px] font-semibold hover:bg-berryDark active:scale-95 transition cursor-pointer">
+            Upload Foto
+          </button>
+          <button type="button" id="btn-enlarge-photo" onclick="openLightbox()" class="hidden px-4 py-2 rounded-full bg-white border-2 border-pinkRing text-berry font-display text-[13.5px] font-semibold hover:bg-pinkSoft active:scale-95 transition cursor-pointer">
+            Perbesar
+          </button>
+        </div>
+        <button type="button" id="btn-reset-photo" onclick="resetProfilePhoto()" class="hidden mt-2 text-[12px] font-bold text-inkMuted underline hover:text-berry cursor-pointer">
+          Reset foto
+        </button>
+        <p id="photo-helper-note" class="hidden mt-2 text-[11.5px] font-semibold text-inkMuted leading-snug">
+          Pilih file foto (90034_2.jpg) lewat tombol Upload Foto agar tersimpan di perangkat ini.
+        </p>
+
+        <h2 class="mt-4 font-display text-xl font-bold text-ink">Vivi Prinia Sari</h2>
+        <span class="inline-block mt-1.5 px-3 py-1 rounded-full bg-pinkSoft text-berry text-xs font-extrabold">
+          NIM 202612204
+        </span>
+      </div>
+
+      <!-- Kartu 2: Biodata Peneliti (Satu Kolom Bersih) -->
+      <div class="g-card p-5">
+        <h3 class="text-base font-bold text-berry mb-3">Biodata Peneliti</h3>
+        <dl class="divide-y divide-[#FCE8EF] text-[13.5px]">
+          <div class="py-2.5 first:pt-0">
+            <dt class="text-[11px] font-extrabold uppercase tracking-wider text-inkMuted">Nama</dt>
+            <dd class="font-bold text-ink mt-0.5">Vivi Prinia Sari</dd>
+          </div>
+          <div class="py-2.5">
+            <dt class="text-[11px] font-extrabold uppercase tracking-wider text-inkMuted">NIM</dt>
+            <dd class="font-bold text-ink mt-0.5">202612204</dd>
+          </div>
+          <div class="py-2.5">
+            <dt class="text-[11px] font-extrabold uppercase tracking-wider text-inkMuted">Program Studi</dt>
+            <dd class="font-bold text-ink mt-0.5">Sarjana Keperawatan, Fakultas Sains, Teknologi dan Kesehatan, Universitas Sahid Surakarta (2026)</dd>
+          </div>
+          <div class="py-2.5">
+            <dt class="text-[11px] font-extrabold uppercase tracking-wider text-inkMuted">Judul</dt>
+            <dd class="font-bold text-ink mt-0.5">GenSehat: Demonstrasi pentingnya minum tablet tambah darah bagi remaja putri.</dd>
+          </div>
+          <div class="py-2.5 last:pb-0">
+            <dt class="text-[11px] font-extrabold uppercase tracking-wider text-inkMuted">Lokasi Sasaran</dt>
+            <dd class="font-bold text-ink mt-0.5">SMK Batik 2 Surakarta, Jl. Sere I, Pajang, Kec. Laweyan, Kota Surakarta, Jawa Tengah 57146</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Kartu 3: Tujuan Program -->
+      <div class="rounded-3xl bg-mintSoft border border-[#BCEBD6] p-5">
+        <h3 class="text-base font-bold text-teal mb-2.5">Tujuan Program</h3>
+        <ul class="space-y-2 text-[13.5px] font-semibold text-ink">
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 shrink-0 mt-0.5 rounded-full bg-white text-teal text-xs font-extrabold flex items-center justify-center">1</span>
+            <span>Memahami anemia dan dampaknya pada remaja putri.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 shrink-0 mt-0.5 rounded-full bg-white text-teal text-xs font-extrabold flex items-center justify-center">2</span>
+            <span>Membiasakan konsumsi TTD mingguan secara tepat.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 shrink-0 mt-0.5 rounded-full bg-white text-teal text-xs font-extrabold flex items-center justify-center">3</span>
+            <span>Mengukur pemahaman melalui post-test interaktif.</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- CTA Tandai Sudah Berkenalan -->
+      <button type="button" id="btn-cta-profile" onclick="markProfileDone()" class="btn-berry w-full py-3.5 px-5 text-[15.5px] font-bold cursor-pointer">
+        Tandai Sudah Berkenalan (+20 XP)
+      </button>
+
+      <footer class="pt-2 pb-1 text-center text-[11.5px] font-semibold text-inkMuted">
+        GenSehat · SMK Batik 2 Surakarta · Universitas Sahid Surakarta 2026
       </footer>
     </section>
 
+    <!-- =================================================================== -->
+    <!-- HALAMAN 4 — MATERI ANEMIA & TTD                                     -->
+    <!-- =================================================================== -->
+    <section id="view-materi" class="hidden relative z-10 flex-1 flex flex-col gap-4 px-4 py-5 view-enter">
+      <!-- 4 Tab Pill Horizontal Bersih -->
+      <div class="grid grid-cols-4 gap-1.5 bg-white p-1.5 rounded-full border border-pinkBorder">
+        <button type="button" onclick="setMateriTab(0)" class="materi-tab py-2 rounded-full text-[12px] font-extrabold transition cursor-pointer">Anemia</button>
+        <button type="button" onclick="setMateriTab(1)" class="materi-tab py-2 rounded-full text-[12px] font-extrabold transition cursor-pointer">Gejala 5L</button>
+        <button type="button" onclick="setMateriTab(2)" class="materi-tab py-2 rounded-full text-[12px] font-extrabold transition cursor-pointer">Aturan TTD</button>
+        <button type="button" onclick="setMateriTab(3)" class="materi-tab py-2 rounded-full text-[12px] font-extrabold transition cursor-pointer">Praktik</button>
+      </div>
+
+      <!-- 1 Kartu Konten Aktif -->
+      <div id="materi-card-body" class="g-card p-5"></div>
+
+      <!-- Catatan Sumber Kecil Rapi -->
+      <p class="text-[11.5px] font-semibold text-inkMuted leading-relaxed px-1">
+        Sumber: Buku Saku Pencegahan Anemia (Ayo Sehat Kemenkes RI), BPOM / SKI 2023, Permenkes No. 88/2014, dan WHO Guideline on Haemoglobin Cutoffs (2024).
+      </p>
+
+      <!-- CTA Tandai Materi Selesai -->
+      <button type="button" id="btn-cta-materi" onclick="markMateriDone()" class="btn-berry w-full py-3.5 px-5 text-[15.5px] font-bold cursor-pointer">
+        Tandai Materi Selesai (+30 XP)
+      </button>
+
+      <footer class="pt-2 pb-1 text-center text-[11.5px] font-semibold text-inkMuted">
+        GenSehat · SMK Batik 2 Surakarta · Universitas Sahid Surakarta 2026
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- HALAMAN 5 — POST-TEST INTERAKTIF ANEMIA                             -->
+    <!-- =================================================================== -->
+    <section id="view-quiz" class="hidden relative z-10 flex-1 flex flex-col gap-4 px-4 py-5 view-enter">
+      <!-- Layar Aktif Soal -->
+      <div id="quiz-play" class="flex flex-col gap-3.5">
+        <!-- Header Mini Status -->
+        <div class="flex items-center justify-between gap-2 text-xs font-extrabold">
+          <span id="q-step" class="px-3 py-1.5 rounded-full bg-white border border-pinkBorder text-ink">Soal 1/10</span>
+          <div class="flex items-center gap-1.5">
+            <span id="q-streak" class="px-3 py-1.5 rounded-full bg-creamSoft border border-[#F5DDA9] text-ink">Streak: 0</span>
+            <span id="q-xp" class="px-3 py-1.5 rounded-full bg-mintSoft border border-[#BCEBD6] text-teal">+0 XP</span>
+          </div>
+        </div>
+
+        <!-- Progress Bar Pastel -->
+        <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-pinkBorder">
+          <div id="q-progress" class="h-full bg-berry transition-all duration-300" style="width: 10%"></div>
+        </div>
+
+        <!-- Kartu Soal -->
+        <div class="g-card p-5">
+          <h2 id="q-question" class="text-[16.5px] font-bold text-ink leading-snug mb-4"></h2>
+          <div id="q-options" class="flex flex-col gap-2.5"></div>
+          <div id="q-explanation" class="hidden mt-4 p-3.5 rounded-2xl text-[13px] font-semibold leading-relaxed"></div>
+        </div>
+
+        <button type="button" id="btn-q-next" onclick="nextQuestion()" class="hidden btn-berry w-full py-3.5 text-[15.5px] font-bold cursor-pointer">
+          Soal Berikutnya
+        </button>
+      </div>
+
+      <!-- Layar Hasil Post-Test -->
+      <div id="quiz-result" class="hidden flex flex-col gap-4">
+        <div class="g-card p-6 text-center">
+          <div class="w-28 h-28 mx-auto rounded-full bg-pinkSoft border-4 border-white ring-2 ring-pinkRing flex flex-col items-center justify-center">
+            <span class="text-[11px] font-extrabold text-berry uppercase">Skor</span>
+            <span id="res-score" class="font-display text-4xl font-bold text-ink leading-none">0</span>
+          </div>
+          <div id="res-category" class="inline-block mt-3 px-4 py-1.5 rounded-full text-xs font-extrabold"></div>
+
+          <div class="grid grid-cols-3 gap-2.5 mt-5">
+            <div class="rounded-2xl bg-mintSoft p-2.5">
+              <p class="text-[11px] font-extrabold text-teal">Benar</p>
+              <p id="res-correct" class="font-display text-xl font-bold text-ink">0</p>
+            </div>
+            <div class="rounded-2xl bg-pinkSoft p-2.5">
+              <p class="text-[11px] font-extrabold text-berry">Salah</p>
+              <p id="res-wrong" class="font-display text-xl font-bold text-ink">0</p>
+            </div>
+            <div class="rounded-2xl bg-creamSoft p-2.5">
+              <p class="text-[11px] font-extrabold text-amber-800">Streak Terbaik</p>
+              <p id="res-best-streak" class="font-display text-xl font-bold text-ink">0</p>
+            </div>
+          </div>
+
+          <div class="mt-5 flex flex-col gap-2.5">
+            <button type="button" onclick="copyQuizSummary()" class="btn-outline-pink w-full py-3 text-[14.5px] font-bold cursor-pointer">
+              Salin Ringkasan Hasil
+            </button>
+            <button type="button" onclick="startQuiz()" class="btn-berry w-full py-3 text-[15px] font-bold cursor-pointer">
+              Ulangi Post-Test
+            </button>
+          </div>
+        </div>
+
+        <!-- Daftar Review Ringkas Tiap Soal -->
+        <div class="g-card p-5">
+          <h3 class="text-base font-bold text-ink mb-3">Review Jawaban</h3>
+          <div id="res-review-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <footer class="pt-2 pb-1 text-center text-[11.5px] font-semibold text-inkMuted">
+        GenSehat · SMK Batik 2 Surakarta · Universitas Sahid Surakarta 2026
+      </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- HALAMAN 6 — PANDUAN SINGKAT & KATEGORI SKOR                         -->
+    <!-- =================================================================== -->
+    <section id="view-guide" class="hidden relative z-10 flex-1 flex flex-col gap-4 px-4 py-5 view-enter">
+      <!-- Kartu 1: Cara Memakai Media -->
+      <div class="g-card p-5">
+        <h2 class="text-lg font-bold text-ink mb-3">Cara Memakai Media</h2>
+        <ol class="space-y-2.5 text-[13.5px] font-semibold text-inkMuted">
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 shrink-0 rounded-full bg-pinkSoft text-berry font-display text-xs font-bold flex items-center justify-center">1</span>
+            <span><strong class="text-ink">Kenalan di Profil:</strong> buka halaman Profil Pembuat untuk mengenal peneliti dan tujuan program.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 shrink-0 rounded-full bg-mintSoft text-teal font-display text-xs font-bold flex items-center justify-center">2</span>
+            <span><strong class="text-ink">Baca 4 Tab Materi &amp; Checklist:</strong> pelajari anemia, gejala 5L, aturan TTD, dan centang 5 langkah praktik.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 shrink-0 rounded-full bg-creamSoft text-amber-800 font-display text-xs font-bold flex items-center justify-center">3</span>
+            <span><strong class="text-ink">Kerjakan 10 Soal Post-Test:</strong> jawab semua soal dan pelajari pembahasannya.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 shrink-0 rounded-full bg-blueMintSoft text-teal font-display text-xs font-bold flex items-center justify-center">4</span>
+            <span><strong class="text-ink">Lihat Skor &amp; Kumpulkan 4 Stiker:</strong> raih semua stiker Hema dan simpan hasil belajarmu.</span>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Kartu 2: Kategori Skor Post-Test -->
+      <div class="g-card p-5">
+        <h2 class="text-lg font-bold text-ink mb-3">Kategori Skor Post-Test</h2>
+        <div class="space-y-2.5 text-[13px]">
+          <div class="p-3 rounded-2xl bg-mintSoft border border-[#BCEBD6]">
+            <p class="font-bold text-teal">85–100 · Sangat Baik</p>
+            <p class="text-inkMuted font-semibold mt-0.5">Pemahaman anemia &amp; TTD sangat kuat!</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-blueMintSoft border border-[#BCE1EA]">
+            <p class="font-bold text-[#147082]">70–84 · Baik</p>
+            <p class="text-inkMuted font-semibold mt-0.5">Sudah paham dasar anemia &amp; aturan minum TTD.</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-creamSoft border border-[#F5DDA9]">
+            <p class="font-bold text-amber-800">55–69 · Cukup</p>
+            <p class="text-inkMuted font-semibold mt-0.5">Coba baca ulang tab materi yang masih ragu.</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-pinkSoft border border-pinkBorder">
+            <p class="font-bold text-berry">&lt; 55 · Perlu Pendampingan</p>
+            <p class="text-inkMuted font-semibold mt-0.5">Yuk pelajari ulang materi lalu ulangi post-test.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kartu 3: Koleksi 4 Stiker Hema (Grid 2x2 Simetris) -->
+      <div class="g-card p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-lg font-bold text-ink">Koleksi 4 Stiker Hema</h2>
+          <span id="guide-sticker-pill" class="px-2.5 py-1 rounded-full bg-pinkSoft text-berry text-xs font-extrabold">0/4</span>
+        </div>
+        <div id="guide-sticker-grid" class="grid grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- CTA Tandai Sudah Membaca Panduan -->
+      <button type="button" id="btn-cta-guide" onclick="markGuideDone()" class="btn-berry w-full py-3.5 px-5 text-[15.5px] font-bold cursor-pointer">
+        Tandai Sudah Membaca Panduan (+15 XP)
+      </button>
+
+      <!-- Reset Semua Progres (Konfirmasi Inline, tanpa alert/confirm) -->
+      <div class="text-center pt-1">
+        <button type="button" id="btn-open-reset" onclick="toggleResetConfirm(true)" class="text-xs font-bold text-inkMuted underline hover:text-berry cursor-pointer">
+          Reset Semua Progres
+        </button>
+        <div id="reset-confirm-inline" class="hidden mt-3 p-4 rounded-2xl bg-white border border-pinkBorder text-center">
+          <p class="text-[13px] font-bold text-ink">Yakin ingin menghapus semua progres XP, stiker, checklist, dan riwayat skor?</p>
+          <div class="grid grid-cols-2 gap-2.5 mt-3">
+            <button type="button" onclick="toggleResetConfirm(false)" class="py-2 rounded-full bg-gray-100 text-ink text-xs font-extrabold cursor-pointer">Batal</button>
+            <button type="button" onclick="resetAllProgress()" class="py-2 rounded-full bg-berry text-white text-xs font-extrabold cursor-pointer">Ya, Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="pt-2 pb-1 text-center text-[11.5px] font-semibold text-inkMuted">
+        GenSehat · SMK Batik 2 Surakarta · Universitas Sahid Surakarta 2026
+      </footer>
+    </section>
   </div>
 
-  <!-- MODAL KONFIRMASI RESET (display: none !important saat tertutup) -->
-  <div id="modal-reset" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-reset-title">
-    <div class="modal-box">
-      <h3 id="modal-reset-title" class="sec-title">Reset Progres Belajar?</h3>
-      <p class="body-p" style="margin-bottom:0;">Semua XP, streak, stiker, dan checklist demo TTD di perangkat ini akan dikembalikan ke awal.</p>
-      <div class="modal-btns">
-        <button type="button" id="btn-reset-cancel" class="btn-outline-pink" style="min-height:48px;">Batal</button>
-        <button type="button" id="btn-reset-confirm" class="btn-berry" style="min-height:48px;">Ya, Reset</button>
+  <!-- MODAL LIGHTBOX FOTO PROFIL -->
+  <div id="photo-lightbox" class="hidden fixed inset-0 z-50 bg-ink/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox()">
+    <div class="bg-white w-full max-w-[380px] rounded-3xl p-3.5 shadow-2xl view-enter" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between px-1 pb-2.5">
+        <span class="font-display text-sm font-bold text-berry">Foto Vivi Prinia Sari</span>
+        <button type="button" onclick="closeLightbox()" class="px-3 py-1 rounded-full bg-pinkSoft text-berry text-xs font-extrabold cursor-pointer">Tutup</button>
+      </div>
+      <div class="rounded-2xl overflow-hidden bg-[#FFF4F8] border border-pinkBorder">
+        <img id="lightbox-img" src="90034_2.jpg" alt="Foto penuh Vivi Prinia Sari" class="w-full max-h-[70vh] object-contain mx-auto block" />
       </div>
     </div>
   </div>
 
-  <!-- TOAST NON-BLOCKING (pointer-events: none) -->
-  <div class="toast-container" aria-live="polite">
-    <div id="toast-msg" class="toast"></div>
-  </div>
+  <!-- TOAST NOTIFICATION PASTEL -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-full bg-ink text-white text-xs font-bold shadow-lg max-w-[90vw] text-center"></div>
 
   <script>
-    (function () {
-      'use strict';
+    // =========================================================================
+    // KONFIGURASI STATE & LOCALSTORAGE (gensehat_v5_state & gensehat_v5_photo)
+    // =========================================================================
+    const STATE_KEY = 'gensehat_v5_state';
+    const PHOTO_KEY = 'gensehat_v5_photo';
+    const DEFAULT_PHOTO_FILE = '90034_2.jpg';
 
-      var STORAGE_KEY = 'gensehat_v9_state';
-      var LEGACY_KEYS = ['gensehat_v6_photo', 'gensehat_v5_photo', 'gensehat_v4_photo'];
+    const DEFAULT_STATE = {
+      xp: 0,
+      bestScore: 0,
+      stickers: {
+        s1: false, // Hema Kenalan
+        s2: false, // Hema Pembelajar
+        s3: false, // Hema Juara Post-Test
+        s4: false, // Hema Panduan
+      },
+      ttdChecklist: [false, false, false, false, false],
+      history: [],
+    };
 
-      var CHECKLIST_ITEMS = [
-        'Cek kemasan, keutuhan tablet, dan tanggal kedaluwarsa TTD.',
-        'Makan makanan bergizi terlebih dahulu agar tidak mual.',
-        'Siapkan segelas air putih matang atau jus jeruk kaya vitamin C.',
-        'Telan 1 tablet TTD secara utuh tanpa dikunyah atau digerus.',
-        'Beri jeda minimal 2 jam dari teh, kopi, atau susu.',
-        'Catat jadwal minum rutin 1 tablet setiap minggu walau sedang haid.'
-      ];
+    let state = loadState();
+    let currentView = 'splash';
+    let currentMateriTab = 0;
 
-      var QUIZ_DATA = [
-        {
-          q: 'Apa yang dimaksud dengan anemia pada remaja putri?',
-          options: [
-            'Kadar gula darah lebih tinggi dari normal',
-            'Kadar hemoglobin (Hb) dalam darah lebih rendah dari normal',
-            'Tekanan darah terlalu tinggi saat beraktivitas',
-            'Jumlah air putih di dalam tubuh berlebihan'
-          ],
-          ans: 1,
-          exp: 'Anemia terjadi saat kadar hemoglobin (Hb) dalam darah kurang dari batas normal sehingga oksigen ke seluruh tubuh berkurang.'
-        },
-        {
-          q: 'Berapa batas kadar Hb normal pada remaja putri tidak hamil menurut Kemenkes RI?',
-          options: ['≥ 12 g/dL', '≥ 10 g/dL', '≥ 8 g/dL', '≥ 15 g/dL'],
-          ans: 0,
-          exp: 'Kadar Hb normal remaja putri tidak hamil adalah ≥ 12 g/dL. Jika kurang dari 12 g/dL disebut anemia.'
-        },
-        {
-          q: 'Berikut ini yang termasuk gejala khas 5L pada anemia adalah...',
-          options: [
-            'Lemah, Letih, Lesu, Lelah, Lunglai',
-            'Laper, Letih, Lincah, Lelah, Lupa',
-            'Lemah, Lebam, Lesu, Lelah, Lunglai',
-            'Lincah, Letih, Lesu, Lapar, Lunglai'
-          ],
-          ans: 0,
-          exp: 'Gejala khas anemia dikenal dengan 5L: Lemah, Letih, Lesu, Lelah, dan Lunglai.'
-        },
-        {
-          q: 'Apa kandungan utama dalam 1 Tablet Tambah Darah (TTD) standar Kemenkes RI?',
-          options: [
-            '60 mg kalsium dan 400 mcg vitamin C',
-            '60 mg zat besi elemental dan 0,4 mg (400 mcg) asam folat',
-            '20 mg natrium dan 10 mg zinc',
-            '500 mg vitamin D dan 100 mg kalium'
-          ],
-          ans: 1,
-          exp: 'TTD program Kemenkes mengandung 60 mg zat besi elemental dan 0,4 mg (400 mcg) asam folat.'
-        },
-        {
-          q: 'Bagaimana anjuran dosis minum TTD bagi remaja putri sepanjang tahun?',
-          options: [
-            '1 tablet setiap minggu secara rutin',
-            '1 tablet setiap hari tanpa henti',
-            '1 tablet setiap 3 bulan sekali',
-            'Hanya saat merasa sangat pusing'
-          ],
-          ans: 0,
-          exp: 'Remaja putri dianjurkan minum 1 tablet TTD setiap minggu sepanjang tahun.'
-        },
-        {
-          q: 'Kapan waktu minum TTD yang tepat untuk membantu mengurangi rasa mual?',
-          options: [
-            'Saat perut kosong di pagi hari',
-            'Setelah makan atau malam sebelum tidur',
-            'Bersamaan dengan minum kopi hitam',
-            'Segera sebelum berolahraga berat'
-          ],
-          ans: 1,
-          exp: 'Minum TTD setelah makan atau malam sebelum tidur membantu meminimalkan keluhan mual.'
-        },
-        {
-          q: 'Minuman apa yang membantu mempercepat penyerapan zat besi dari TTD?',
-          options: [
-            'Jus jeruk atau minuman kaya vitamin C',
-            'Teh manis hangat',
-            'Kopi susu dingin',
-            'Minuman bersoda'
-          ],
-          ans: 0,
-          exp: 'Vitamin C (seperti jus jeruk) atau air putih membantu penyerapan zat besi menjadi lebih optimal.'
-        },
-        {
-          q: 'Minuman mana yang sebaiknya dihindari bersamaan dengan TTD karena menghambat penyerapan zat besi?',
-          options: [
-            'Air putih matang',
-            'Jus jambu biji',
-            'Teh, kopi, atau susu',
-            'Air perasan jeruk'
-          ],
-          ans: 2,
-          exp: 'Teh, kopi, dan susu mengandung zat yang dapat menghambat penyerapan zat besi jika diminum bersamaan dengan TTD.'
-        },
-        {
-          q: 'Apa arti jika tinja berwarna kehitaman setelah minum TTD?',
-          options: [
-            'Tanda keracunan serius yang berbahaya',
-            'Efek samping normal dari sisa zat besi dan aman',
-            'Tanda alergi obat yang harus dihentikan selamanya',
-            'Tanda tubuh kekurangan air putih berat'
-          ],
-          ans: 1,
-          exp: 'Tinja berwarna kehitaman merupakan efek samping normal dan tidak berbahaya akibat sisa zat besi.'
-        },
-        {
-          q: 'Apa yang harus dilakukan saat sedang menstruasi terhadap jadwal minum TTD mingguan?',
-          options: [
-            'Tetap rutin minum 1 tablet per minggu sesuai jadwal',
-            'Berhenti minum selama 2 bulan',
-            'Minum 4 tablet sekaligus dalam sehari',
-            'Menggantinya dengan minum teh kental'
-          ],
-          ans: 0,
-          exp: 'Saat menstruasi justru kehilangan darah meningkat, sehingga TTD tetap diminum 1 tablet setiap minggu secara rutin.'
-        }
-      ];
-
-      var STICKERS = [
-        { key: 'kenalan', name: 'Kenalan Hema', hint: 'Buka Profil & tandai kenalan', color: '#E5396B' },
-        { key: 'materi', name: 'Sahabat Materi', hint: 'Tandai selesai membaca materi', color: '#3A9E78' },
-        { key: 'pejuang', name: 'Pejuang Post-Test', hint: 'Selesaikan Post-Test 10 soal', color: '#E5A000' },
-        { key: 'bintang', name: 'Bintang Bebas Anemia', hint: 'Raih skor Post-Test ≥ 80', color: '#2E8B67' }
-      ];
-
-      function defaultState() {
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STATE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
         return {
-          xp: 0,
-          streak: 0,
-          visitedProfil: false,
-          doneMateri: false,
-          checklist: [false, false, false, false, false, false],
-          lastScore: null,
-          stickers: { kenalan: false, materi: false, pejuang: false, bintang: false }
+          xp: Number(parsed.xp) || 0,
+          bestScore: Number(parsed.bestScore) || 0,
+          stickers: {
+            s1: Boolean(parsed.stickers?.s1),
+            s2: Boolean(parsed.stickers?.s2),
+            s3: Boolean(parsed.stickers?.s3),
+            s4: Boolean(parsed.stickers?.s4),
+          },
+          ttdChecklist: Array.isArray(parsed.ttdChecklist) && parsed.ttdChecklist.length === 5
+            ? parsed.ttdChecklist.map(Boolean)
+            : [false, false, false, false, false],
+          history: Array.isArray(parsed.history) ? parsed.history : [],
         };
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
       }
+    }
 
-      function loadState() {
-        try {
-          for (var i = 0; i < LEGACY_KEYS.length; i++) {
-            window.localStorage.removeItem(LEGACY_KEYS[i]);
-          }
-        } catch (err) {}
-
-        try {
-          var raw = window.localStorage.getItem(STORAGE_KEY);
-          if (!raw) return defaultState();
-          var parsed = JSON.parse(raw);
-          var def = defaultState();
-          return {
-            xp: Number(parsed.xp) || 0,
-            streak: Number(parsed.streak) || 0,
-            visitedProfil: Boolean(parsed.visitedProfil),
-            doneMateri: Boolean(parsed.doneMateri),
-            checklist: (parsed.checklist && parsed.checklist.length === 6) ? parsed.checklist : def.checklist,
-            lastScore: (typeof parsed.lastScore === 'number') ? parsed.lastScore : null,
-            stickers: {
-              kenalan: Boolean(parsed.stickers && parsed.stickers.kenalan),
-              materi: Boolean(parsed.stickers && parsed.stickers.materi),
-              pejuang: Boolean(parsed.stickers && parsed.stickers.pejuang),
-              bintang: Boolean(parsed.stickers && parsed.stickers.bintang)
-            }
-          };
-        } catch (err) {
-          return defaultState();
-        }
+    function saveState() {
+      try {
+        localStorage.setItem(STATE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Abaikan bila penyimpanan penuh
       }
+      syncCountersUI();
+    }
 
-      var state = loadState();
+    function getStickerCount() {
+      return Object.values(state.stickers).filter(Boolean).length;
+    }
 
-      function saveState() {
-        try {
-          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (err) {}
+    let toastTimeout = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function safeCopy(text, okMessage) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(okMessage))
+          .catch(() => fallbackCopy(text, okMessage));
+      } else {
+        fallbackCopy(text, okMessage);
       }
+    }
 
-      var toastTimer = null;
-      function showToast(text) {
-        var el = document.getElementById('toast-msg');
-        if (!el) return;
-        el.textContent = text;
-        el.classList.add('show');
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          el.classList.remove('show');
-        }, 2600);
+    function fallbackCopy(text, okMessage) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(okMessage);
+      } catch (e) {
+        showToast('Tidak dapat menyalin otomatis.');
       }
+      document.body.removeChild(ta);
+    }
 
-      function showPage(pageName) {
-        var pages = document.querySelectorAll('.page');
-        for (var i = 0; i < pages.length; i++) {
-          pages[i].classList.remove('active');
-        }
-        var target = document.getElementById('page-' + pageName);
-        if (target) target.classList.add('active');
-        renderUI();
-        try {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        } catch (err) {
-          window.scrollTo(0, 0);
-        }
-      }
+    // =========================================================================
+    // NAVIGASI SPA & HEADER STICKY KONSISTEN
+    // =========================================================================
+    const HEADER_TITLES = {
+      home: 'Menu Utama',
+      profile: 'Profil Pembuat',
+      materi: 'Materi Anemia & TTD',
+      quiz: 'Post-Test Anemia',
+      guide: 'Panduan & Skor',
+    };
 
-      function countStickers() {
-        var c = 0;
-        if (state.stickers.kenalan) c++;
-        if (state.stickers.materi) c++;
-        if (state.stickers.pejuang) c++;
-        if (state.stickers.bintang) c++;
-        return c;
-      }
-
-      function renderUI() {
-        var elXp = document.getElementById('stat-xp');
-        var elStreak = document.getElementById('stat-streak');
-        var elStickers = document.getElementById('stat-stickers');
-        if (elXp) elXp.textContent = String(state.xp);
-        if (elStreak) elStreak.textContent = String(state.streak);
-        if (elStickers) elStickers.textContent = String(countStickers());
-
-        var btnKenalan = document.getElementById('btn-kenalan');
-        if (btnKenalan) {
-          btnKenalan.disabled = state.visitedProfil;
-          btnKenalan.textContent = state.visitedProfil ? 'Sudah Berkenalan ✓' : 'Tandai Sudah Berkenalan (+20 XP)';
-        }
-
-        var btnMateri = document.getElementById('btn-selesai-materi');
-        if (btnMateri) {
-          btnMateri.disabled = state.doneMateri;
-          btnMateri.textContent = state.doneMateri ? 'Selesai Membaca ✓' : 'Tandai Selesai Membaca (+30 XP)';
-        }
-
-        renderMiniStickers();
-        renderPanduanStickers();
-        renderChecklist();
-      }
-
-      function renderMiniStickers() {
-        var row = document.getElementById('mini-sticker-row');
-        if (!row) return;
-        row.innerHTML = '';
-        for (var i = 0; i < STICKERS.length; i++) {
-          var s = STICKERS[i];
-          var unlocked = Boolean(state.stickers[s.key]);
-          var div = document.createElement('div');
-          div.className = 'mini-sticker-slot' + (unlocked ? ' unlocked' : '');
-          div.textContent = (unlocked ? '★ ' : '🔒 ') + s.name.split(' ')[0];
-          row.appendChild(div);
-        }
-      }
-
-      function renderPanduanStickers() {
-        var grid = document.getElementById('panduan-sticker-grid');
-        if (!grid) return;
-        grid.innerHTML = '';
-        for (var i = 0; i < STICKERS.length; i++) {
-          var s = STICKERS[i];
-          var unlocked = Boolean(state.stickers[s.key]);
-          var card = document.createElement('div');
-          card.className = 'sticker-card' + (unlocked ? ' unlocked' : '');
-          card.innerHTML =
-            '<svg width="44" height="44" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-              '<path d="M32 6C32 6 12 28 12 41C12 52.0457 20.9543 60 32 60C43.0457 60 52 52.0457 52 41C52 28 32 6 32 6Z" fill="' + s.color + '"/>' +
-              '<circle cx="25" cy="40" r="2.8" fill="#2D3142"/>' +
-              '<circle cx="39" cy="40" r="2.8" fill="#2D3142"/>' +
-              '<path d="M27 46C29.5 49 34.5 49 37 46" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>' +
-            '</svg>' +
-            '<div class="sticker-name">' + s.name + '</div>' +
-            '<div class="sticker-status">' + (unlocked ? 'Terkumpul ✓' : 'Terkunci · ' + s.hint) + '</div>';
-          grid.appendChild(card);
-        }
-      }
-
-      function renderChecklist() {
-        var list = document.getElementById('checklist-list');
-        var countEl = document.getElementById('checklist-count');
-        var barEl = document.getElementById('checklist-bar');
-        if (!list) return;
-        list.innerHTML = '';
-        var done = 0;
-
-        for (var i = 0; i < CHECKLIST_ITEMS.length; i++) {
-          (function (idx) {
-            var checked = Boolean(state.checklist[idx]);
-            if (checked) done++;
-            var btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'check-btn' + (checked ? ' checked' : '');
-            btn.innerHTML =
-              '<span class="check-box-icon">' + (checked ? '✓' : '') + '</span>' +
-              '<span class="check-text">' + (idx + 1) + '. ' + CHECKLIST_ITEMS[idx] + '</span>';
-            btn.addEventListener('click', function () {
-              state.checklist[idx] = !state.checklist[idx];
-              saveState();
-              renderChecklist();
-            });
-            list.appendChild(btn);
-          })(i);
-        }
-
-        if (countEl) countEl.textContent = done + '/6 langkah selesai';
-        if (barEl) barEl.style.width = Math.round((done / 6) * 100) + '%';
-      }
-
-      /* Quiz State */
-      var qIndex = 0;
-      var qCorrect = 0;
-      var qAnswered = false;
-      var qCurrentStreak = 0;
-
-      function getCategory(score) {
-        if (score >= 80) return { label: 'Sangat Baik', bg: '#E8F7EF', color: '#195E44', msg: 'Keren banget! Kamu sudah sangat paham cara mencegah anemia & minum TTD!' };
-        if (score >= 60) return { label: 'Baik', bg: '#FFF5D9', color: '#825300', msg: 'Bagus! Tingkatkan sedikit lagi agar makin siap bebas anemia.' };
-        return { label: 'Perlu Belajar Lagi', bg: '#FFEBEF', color: '#8A163E', msg: 'Semangat ya! Yuk baca ulang materi sebentar lalu coba lagi bareng Hema.' };
-      }
-
-      function startQuiz() {
-        qIndex = 0;
-        qCorrect = 0;
-        qAnswered = false;
-        qCurrentStreak = 0;
-        var activeBox = document.getElementById('quiz-active-box');
-        var resBox = document.getElementById('quiz-result-box');
-        if (activeBox) activeBox.classList.remove('hidden');
-        if (resBox) resBox.classList.add('hidden');
-        renderQuestion();
-      }
-
-      function renderQuestion() {
-        var item = QUIZ_DATA[qIndex];
-        qAnswered = false;
-
-        var lblNum = document.getElementById('quiz-label-num');
-        var lblStreak = document.getElementById('quiz-label-streak');
-        var lblScore = document.getElementById('quiz-label-score');
-        var bar = document.getElementById('quiz-bar');
-        var qText = document.getElementById('quiz-question');
-        var expBox = document.getElementById('quiz-exp');
-        var nextBtn = document.getElementById('btn-quiz-next');
-        var optsWrap = document.getElementById('quiz-options');
-
-        if (lblNum) lblNum.textContent = 'Soal ' + (qIndex + 1) + ' / ' + QUIZ_DATA.length;
-        if (lblStreak) lblStreak.textContent = '🔥 Streak: ' + qCurrentStreak;
-        if (lblScore) lblScore.textContent = 'Skor: ' + (qCorrect * 10);
-        if (bar) bar.style.width = ((qIndex / QUIZ_DATA.length) * 100) + '%';
-        if (qText) qText.textContent = item.q;
-        if (expBox) {
-          expBox.className = 'exp-box';
-          expBox.textContent = '';
-        }
-        if (nextBtn) {
-          nextBtn.classList.add('hidden');
-          nextBtn.textContent = (qIndex === QUIZ_DATA.length - 1) ? 'Lihat Hasil →' : 'Soal Selanjutnya →';
-        }
-        if (!optsWrap) return;
-
-        optsWrap.innerHTML = '';
-        var letters = ['A', 'B', 'C', 'D'];
-        for (var i = 0; i < item.options.length; i++) {
-          (function (optIdx) {
-            var btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'opt-btn';
-            btn.innerHTML = '<span class="opt-letter">' + letters[optIdx] + '</span><span>' + item.options[optIdx] + '</span>';
-            btn.addEventListener('click', function () {
-              handleAnswer(optIdx);
-            });
-            optsWrap.appendChild(btn);
-          })(i);
-        }
-      }
-
-      function handleAnswer(chosenIdx) {
-        if (qAnswered) return;
-        qAnswered = true;
-        var item = QUIZ_DATA[qIndex];
-        var isRight = (chosenIdx === item.ans);
-
-        var buttons = document.querySelectorAll('#quiz-options .opt-btn');
-        for (var i = 0; i < buttons.length; i++) {
-          buttons[i].disabled = true;
-          if (i === item.ans) buttons[i].classList.add('correct');
-          else if (i === chosenIdx && !isRight) buttons[i].classList.add('wrong');
-        }
-
-        var expBox = document.getElementById('quiz-exp');
-        if (isRight) {
-          qCorrect++;
-          qCurrentStreak++;
-          state.xp += 10;
-          state.streak = qCurrentStreak;
-          if (expBox) {
-            expBox.className = 'exp-box show ok';
-            expBox.textContent = '✓ Benar! (+10 XP) ' + item.exp;
-          }
-        } else {
-          qCurrentStreak = 0;
-          state.streak = 0;
-          if (expBox) {
-            expBox.className = 'exp-box show bad';
-            expBox.textContent = '✗ Kurang tepat. ' + item.exp;
-          }
-        }
-
-        saveState();
-        renderUI();
-
-        var lblStreak = document.getElementById('quiz-label-streak');
-        var lblScore = document.getElementById('quiz-label-score');
-        if (lblStreak) lblStreak.textContent = '🔥 Streak: ' + qCurrentStreak;
-        if (lblScore) lblScore.textContent = 'Skor: ' + (qCorrect * 10);
-
-        var nextBtn = document.getElementById('btn-quiz-next');
-        if (nextBtn) nextBtn.classList.remove('hidden');
-      }
-
-      function finishQuiz() {
-        var score = qCorrect * 10;
-        var wrong = QUIZ_DATA.length - qCorrect;
-        var cat = getCategory(score);
-
-        state.lastScore = score;
-        state.stickers.pejuang = true;
-        if (score >= 80) state.stickers.bintang = true;
-        saveState();
-        renderUI();
-
-        var activeBox = document.getElementById('quiz-active-box');
-        var resBox = document.getElementById('quiz-result-box');
-        if (activeBox) activeBox.classList.add('hidden');
-        if (resBox) resBox.classList.remove('hidden');
-
-        var rScore = document.getElementById('res-score');
-        var rCat = document.getElementById('res-cat');
-        var rBenar = document.getElementById('res-benar');
-        var rSalah = document.getElementById('res-salah');
-        var rMsg = document.getElementById('res-hema-msg');
-
-        if (rScore) rScore.textContent = String(score);
-        if (rCat) {
-          rCat.textContent = cat.label;
-          rCat.style.background = cat.bg;
-          rCat.style.color = cat.color;
-        }
-        if (rBenar) rBenar.textContent = String(qCorrect);
-        if (rSalah) rSalah.textContent = String(wrong);
-        if (rMsg) rMsg.textContent = cat.msg;
-
-        showToast(score >= 80 ? 'Hebat! Stiker Pejuang & Bintang terbuka!' : 'Post-Test selesai! Stiker Pejuang terbuka!');
-      }
-
-      function copySummary() {
-        var score = (typeof state.lastScore === 'number') ? state.lastScore : (qCorrect * 10);
-        var cat = getCategory(score).label;
-        var text =
-          'Hasil Post-Test GenSehat\n' +
-          'Skor: ' + score + '/100\n' +
-          'Kategori: ' + cat + '\n' +
-          'GenSehat · SMK Batik 2 Surakarta · Vivi Prinia Sari, Universitas Sahid Surakarta 2026';
-
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(function () {
-              showToast('Ringkasan hasil berhasil disalin!');
-            }).catch(function () {
-              fallbackCopy(text);
-            });
-          } else {
-            fallbackCopy(text);
-          }
-        } catch (err) {
-          fallbackCopy(text);
-        }
-      }
-
-      function fallbackCopy(text) {
-        try {
-          var ta = document.createElement('textarea');
-          ta.value = text;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
-          showToast('Ringkasan hasil berhasil disalin!');
-        } catch (err) {
-          showToast('Tidak dapat menyalin otomatis di perangkat ini.');
-        }
-      }
-
-      /* Binding semua Event Listener setelah DOM siap */
-      document.addEventListener('DOMContentLoaded', function () {
-        // Fallback foto statis 90036.jpg
-        var pImg = document.getElementById('profile-img');
-        var pFallback = document.getElementById('profile-fallback');
-        if (pImg && pFallback) {
-          pImg.addEventListener('error', function () {
-            pImg.style.display = 'none';
-            pFallback.style.display = 'flex';
-          });
-          if (pImg.complete && pImg.naturalWidth === 0) {
-            pImg.style.display = 'none';
-            pFallback.style.display = 'flex';
-          }
-        }
-
-        // Splash buttons
-        var btnStart = document.getElementById('btn-start-app');
-        if (btnStart) {
-          btnStart.addEventListener('click', function () { showPage('menu'); });
-        }
-
-        var btnShy = document.getElementById('btn-shy');
-        var shyBox = document.getElementById('shy-box');
-        if (btnShy && shyBox) {
-          btnShy.addEventListener('click', function () { shyBox.classList.toggle('show'); });
-        }
-
-        // Menu cards
-        var goProfil = document.getElementById('card-go-profil');
-        if (goProfil) goProfil.addEventListener('click', function () { showPage('profil'); });
-
-        var goMateri = document.getElementById('card-go-materi');
-        if (goMateri) goMateri.addEventListener('click', function () { showPage('materi'); });
-
-        var goQuiz = document.getElementById('card-go-quiz');
-        if (goQuiz) {
-          goQuiz.addEventListener('click', function () {
-            showPage('quiz');
-            startQuiz();
-          });
-        }
-
-        var goPanduan = document.getElementById('card-go-panduan');
-        if (goPanduan) goPanduan.addEventListener('click', function () { showPage('panduan'); });
-
-        // Semua tombol Kembali ke Menu (header besar + tombol bawah lebar)
-        var backBtns = document.querySelectorAll('[data-go="menu"]');
-        for (var i = 0; i < backBtns.length; i++) {
-          backBtns[i].addEventListener('click', function () { showPage('menu'); });
-        }
-
-        // Profil: Tandai Sudah Berkenalan
-        var btnKenalan = document.getElementById('btn-kenalan');
-        if (btnKenalan) {
-          btnKenalan.addEventListener('click', function () {
-            if (state.visitedProfil) return;
-            state.visitedProfil = true;
-            state.stickers.kenalan = true;
-            state.xp += 20;
-            saveState();
-            renderUI();
-            showToast('+20 XP! Stiker "Kenalan Hema" terbuka!');
-          });
-        }
-
-        // Materi: 4 Tab
-        var tabBtns = document.querySelectorAll('.tab-btn');
-        var tabPanels = document.querySelectorAll('.tab-panel');
-        for (var t = 0; t < tabBtns.length; t++) {
-          (function (btn) {
-            btn.addEventListener('click', function () {
-              var targetId = btn.getAttribute('data-tab');
-              for (var j = 0; j < tabBtns.length; j++) tabBtns[j].classList.remove('active');
-              for (var k = 0; k < tabPanels.length; k++) tabPanels[k].classList.remove('active');
-              btn.classList.add('active');
-              var panel = document.getElementById(targetId);
-              if (panel) panel.classList.add('active');
-            });
-          })(tabBtns[t]);
-        }
-
-        // Materi: Selesai Membaca & Lanjut ke Post-Test
-        var btnMateriDone = document.getElementById('btn-selesai-materi');
-        if (btnMateriDone) {
-          btnMateriDone.addEventListener('click', function () {
-            if (state.doneMateri) return;
-            state.doneMateri = true;
-            state.stickers.materi = true;
-            state.xp += 30;
-            saveState();
-            renderUI();
-            showToast('+30 XP! Stiker "Sahabat Materi" terbuka!');
-          });
-        }
-
-        var btnLanjutQuiz = document.getElementById('btn-lanjut-quiz');
-        if (btnLanjutQuiz) {
-          btnLanjutQuiz.addEventListener('click', function () {
-            showPage('quiz');
-            startQuiz();
-          });
-        }
-
-        // Quiz buttons
-        var btnNext = document.getElementById('btn-quiz-next');
-        if (btnNext) {
-          btnNext.addEventListener('click', function () {
-            if (qIndex < QUIZ_DATA.length - 1) {
-              qIndex++;
-              renderQuestion();
-            } else {
-              finishQuiz();
-            }
-          });
-        }
-
-        var btnCopy = document.getElementById('btn-copy-result');
-        if (btnCopy) btnCopy.addEventListener('click', copySummary);
-
-        var btnRetry = document.getElementById('btn-retry-quiz');
-        if (btnRetry) btnRetry.addEventListener('click', startQuiz);
-
-        // Modal Reset Progres
-        var modalReset = document.getElementById('modal-reset');
-        var btnOpenReset = document.getElementById('btn-open-reset');
-        var btnResetCancel = document.getElementById('btn-reset-cancel');
-        var btnResetConfirm = document.getElementById('btn-reset-confirm');
-
-        if (btnOpenReset && modalReset) {
-          btnOpenReset.addEventListener('click', function () {
-            modalReset.classList.add('show');
-          });
-        }
-        if (btnResetCancel && modalReset) {
-          btnResetCancel.addEventListener('click', function () {
-            modalReset.classList.remove('show');
-          });
-        }
-        if (btnResetConfirm && modalReset) {
-          btnResetConfirm.addEventListener('click', function () {
-            state = defaultState();
-            saveState();
-            modalReset.classList.remove('show');
-            renderUI();
-            showToast('Progres belajar berhasil direset.');
-          });
-        }
-
-        // Render awal
-        renderUI();
+    function navigateTo(view) {
+      currentView = view;
+      ['splash', 'home', 'profile', 'materi', 'quiz', 'guide'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.add('hidden');
       });
-    })();
+      document.getElementById(`view-${view}`).classList.remove('hidden');
+
+      const header = document.getElementById('app-header');
+      const titleEl = document.getElementById('header-title');
+      const rightEl = document.getElementById('header-right');
+
+      if (view === 'splash') {
+        header.classList.add('hidden');
+      } else {
+        header.classList.remove('hidden');
+        titleEl.textContent = HEADER_TITLES[view] || 'GenSehat';
+        rightEl.innerHTML = view === 'home'
+          ? ''
+          : `<span class="px-2 py-1 rounded-full bg-mintSoft text-teal text-[11px] font-extrabold">${getStickerCount()}/4</span>`;
+      }
+
+      if (view === 'home') syncCountersUI();
+      if (view === 'profile') {
+        initProfilePhoto();
+        syncCtaButtons();
+      }
+      if (view === 'materi') {
+        setMateriTab(currentMateriTab);
+        syncCtaButtons();
+      }
+      if (view === 'quiz') {
+        if (!quizStarted || quizFinished) startQuiz();
+      }
+      if (view === 'guide') {
+        renderStickerGrid();
+        syncCtaButtons();
+        toggleResetConfirm(false);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleShyMessage() {
+      const box = document.getElementById('splash-shy-box');
+      const btn = document.getElementById('btn-shy');
+      box.classList.remove('hidden');
+      btn.textContent = 'Aku siap sekarang, ayo!';
+      btn.onclick = () => navigateTo('home');
+    }
+
+    function syncCountersUI() {
+      const count = getStickerCount();
+      document.getElementById('chip-xp').textContent = `XP: ${state.xp}`;
+      document.getElementById('chip-sticker').textContent = `Stiker: ${count}/4`;
+      document.getElementById('guide-sticker-pill').textContent = `${count}/4`;
+
+      ['s1', 's2', 's3', 's4'].forEach(k => {
+        const badge = document.getElementById(`menu-done-${k}`);
+        if (badge) badge.classList.toggle('hidden', !state.stickers[k]);
+      });
+
+      const rightEl = document.getElementById('header-right');
+      if (currentView !== 'splash' && currentView !== 'home' && rightEl) {
+        rightEl.innerHTML = `<span class="px-2 py-1 rounded-full bg-mintSoft text-teal text-[11px] font-extrabold">${count}/4</span>`;
+      }
+    }
+
+    function syncCtaButtons() {
+      const b1 = document.getElementById('btn-cta-profile');
+      if (state.stickers.s1) {
+        b1.textContent = '✓ Sudah Berkenalan';
+        b1.className = 'w-full py-3.5 px-5 rounded-full bg-mintSoft border-2 border-[#9FE0C2] text-teal font-display text-[15.5px] font-bold cursor-default';
+      } else {
+        b1.textContent = 'Tandai Sudah Berkenalan (+20 XP)';
+        b1.className = 'btn-berry w-full py-3.5 px-5 text-[15.5px] font-bold cursor-pointer';
+      }
+
+      const b2 = document.getElementById('btn-cta-materi');
+      if (state.stickers.s2) {
+        b2.textContent = '✓ Materi Sudah Selesai';
+        b2.className = 'w-full py-3.5 px-5 rounded-full bg-mintSoft border-2 border-[#9FE0C2] text-teal font-display text-[15.5px] font-bold cursor-default';
+      } else {
+        b2.textContent = 'Tandai Materi Selesai (+30 XP)';
+        b2.className = 'btn-berry w-full py-3.5 px-5 text-[15.5px] font-bold cursor-pointer';
+      }
+
+      const b4 = document.getElementById('btn-cta-guide');
+      if (state.stickers.s4) {
+        b4.textContent = '✓ Sudah Membaca Panduan';
+        b4.className = 'w-full py-3.5 px-5 rounded-full bg-mintSoft border-2 border-[#9FE0C2] text-teal font-display text-[15.5px] font-bold cursor-default';
+      } else {
+        b4.textContent = 'Tandai Sudah Membaca Panduan (+15 XP)';
+        b4.className = 'btn-berry w-full py-3.5 px-5 text-[15.5px] font-bold cursor-pointer';
+      }
+    }
+
+    function markProfileDone() {
+      if (state.stickers.s1) return;
+      state.stickers.s1 = true;
+      state.xp += 20;
+      saveState();
+      syncCtaButtons();
+      showToast('Stiker Hema Kenalan terbuka (+20 XP)!');
+    }
+
+    function markMateriDone() {
+      if (state.stickers.s2) return;
+      state.stickers.s2 = true;
+      state.xp += 30;
+      saveState();
+      syncCtaButtons();
+      showToast('Stiker Hema Pembelajar terbuka (+30 XP)!');
+    }
+
+    function markGuideDone() {
+      if (state.stickers.s4) return;
+      state.stickers.s4 = true;
+      state.xp += 15;
+      saveState();
+      syncCtaButtons();
+      renderStickerGrid();
+      showToast('Stiker Hema Panduan terbuka (+15 XP)!');
+    }
+
+    // =========================================================================
+    // LOGIKA FOTO PROFIL (gensehat_v5_photo -> 90034_2.jpg -> placeholder VPS)
+    // =========================================================================
+    function initProfilePhoto() {
+      const img = document.getElementById('profile-img');
+      const placeholder = document.getElementById('profile-placeholder');
+      const resetBtn = document.getElementById('btn-reset-photo');
+      const savedDataUrl = localStorage.getItem(PHOTO_KEY);
+
+      placeholder.classList.add('hidden');
+      img.classList.remove('hidden');
+
+      if (savedDataUrl) {
+        img.src = savedDataUrl;
+        resetBtn.classList.remove('hidden');
+      } else {
+        img.src = DEFAULT_PHOTO_FILE;
+        resetBtn.classList.add('hidden');
+      }
+    }
+
+    function handleProfileImgLoad() {
+      document.getElementById('profile-img').classList.remove('hidden');
+      document.getElementById('profile-placeholder').classList.add('hidden');
+      document.getElementById('btn-enlarge-photo').classList.remove('hidden');
+      document.getElementById('photo-helper-note').classList.add('hidden');
+    }
+
+    function handleProfileImgError() {
+      document.getElementById('profile-img').classList.add('hidden');
+      document.getElementById('profile-placeholder').classList.remove('hidden');
+      document.getElementById('btn-enlarge-photo').classList.add('hidden');
+      document.getElementById('photo-helper-note').classList.remove('hidden');
+    }
+
+    function handlePhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('Mohon pilih file gambar yang valid.');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const tempImg = new Image();
+        tempImg.onload = () => {
+          const maxSize = 640;
+          let width = tempImg.width;
+          let height = tempImg.height;
+          if (width > maxSize || height > maxSize) {
+            if (width > height) {
+              height = Math.round((height * maxSize) / width);
+              width = maxSize;
+            } else {
+              width = Math.round((width * maxSize) / height);
+              height = maxSize;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(tempImg, 0, 0, width, height);
+
+          try {
+            const compressed = canvas.toDataURL('image/jpeg', 0.85);
+            localStorage.setItem(PHOTO_KEY, compressed);
+            initProfilePhoto();
+            showToast('Foto profil berhasil disimpan!');
+          } catch (e) {
+            showToast('Ukuran foto terlalu besar untuk disimpan.');
+          }
+        };
+        tempImg.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function resetProfilePhoto() {
+      localStorage.removeItem(PHOTO_KEY);
+      initProfilePhoto();
+      showToast('Foto profil dikembalikan ke bawaan.');
+    }
+
+    function openLightbox() {
+      const img = document.getElementById('profile-img');
+      if (img.classList.contains('hidden')) return;
+      document.getElementById('lightbox-img').src = img.src;
+      document.getElementById('photo-lightbox').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('photo-lightbox').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // HALAMAN 4 — MATERI ANEMIA & TTD (4 TAB)
+    // =========================================================================
+    const TTD_CHECKLIST_ITEMS = [
+      'Periksa tanggal kedaluwarsa & nomor izin edar BPOM pada kemasan.',
+      'Siapkan 1 tablet TTD dan segelas air putih (bukan teh/kopi/susu).',
+      'Makan terlebih dahulu bila lambung terasa sensitif.',
+      'Hindari teh, kopi, atau suplemen kalsium berdekatan dengan waktu minum TTD.',
+      'Catat tanggal minum agar ingat jadwal minggu depan.',
+    ];
+
+    function setMateriTab(index) {
+      currentMateriTab = index;
+      document.querySelectorAll('.materi-tab').forEach((btn, i) => {
+        if (i === index) {
+          btn.className = 'materi-tab py-2 rounded-full text-[12px] font-extrabold bg-berry text-white shadow-sm cursor-pointer';
+        } else {
+          btn.className = 'materi-tab py-2 rounded-full text-[12px] font-extrabold bg-transparent text-inkMuted hover:text-ink cursor-pointer';
+        }
+      });
+
+      const body = document.getElementById('materi-card-body');
+      if (index === 0) {
+        body.innerHTML = `
+          <h2 class="text-lg font-bold text-ink mb-2">Apa Itu Anemia?</h2>
+          <p class="text-[13.5px] font-semibold text-inkMuted leading-relaxed">
+            <strong class="text-ink">Anemia</strong> adalah kondisi penurunan kadar hemoglobin (Hb) di bawah batas normal. Menurut <strong class="text-ink">Survei Kesehatan Indonesia (SKI) 2023</strong>, prevalensi anemia pada remaja usia 15–24 tahun mencapai <strong class="text-berry">15,5%</strong>.
+          </p>
+
+          <h3 class="text-sm font-bold text-ink mt-4 mb-2">Batas Hb (WHO 2024)</h3>
+          <p class="text-[12px] font-semibold text-inkMuted mb-2">Untuk perempuan tidak hamil usia 12–14 tahun dan 15–65 tahun:</p>
+          <div class="overflow-hidden rounded-2xl border border-pinkBorder text-[13px]">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-pinkSoft text-berry font-extrabold">
+                <tr>
+                  <th class="px-3 py-2">Kategori</th>
+                  <th class="px-3 py-2 text-right">Kadar Hb</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#FCE8EF] font-semibold text-ink bg-white">
+                <tr>
+                  <td class="px-3 py-2 text-teal font-bold">Normal</td>
+                  <td class="px-3 py-2 text-right">≥ 12,0 g/dL</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2">Anemia Ringan</td>
+                  <td class="px-3 py-2 text-right">11,0–11,9 g/dL</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2">Anemia Sedang</td>
+                  <td class="px-3 py-2 text-right">8,0–10,9 g/dL</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2 text-berry font-bold">Anemia Berat</td>
+                  <td class="px-3 py-2 text-right">&lt; 8,0 g/dL</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="mt-4 p-3.5 rounded-2xl bg-mintSoft border border-[#BCEBD6] text-[13px] font-semibold text-ink">
+            <span class="font-extrabold text-teal block mb-0.5">Kebutuhan Zat Besi Harian</span>
+            Perempuan usia subur (13–49 tahun) menurut Kemenkes RI membutuhkan <strong>15–18 mg/hari</strong> zat besi.
+          </div>
+        `;
+      } else if (index === 1) {
+        body.innerHTML = `
+          <h2 class="text-lg font-bold text-ink mb-2">Gejala 5L Anemia</h2>
+          <p class="text-[13px] font-semibold text-inkMuted mb-3">Kenali 5 tanda utama anemia yang paling sering muncul:</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3.5 py-2 rounded-full bg-creamSoft border border-[#F5DDA9] text-[13.5px] font-extrabold text-ink">Lemah</span>
+            <span class="px-3.5 py-2 rounded-full bg-creamSoft border border-[#F5DDA9] text-[13.5px] font-extrabold text-ink">Letih</span>
+            <span class="px-3.5 py-2 rounded-full bg-creamSoft border border-[#F5DDA9] text-[13.5px] font-extrabold text-ink">Lesu</span>
+            <span class="px-3.5 py-2 rounded-full bg-creamSoft border border-[#F5DDA9] text-[13.5px] font-extrabold text-ink">Lelah</span>
+            <span class="px-3.5 py-2 rounded-full bg-pinkSoft border border-pinkBorder text-[13.5px] font-extrabold text-berry">Lalai</span>
+          </div>
+
+          <div class="mt-4 p-3.5 rounded-2xl bg-[#FFF8FB] border border-pinkBorder text-[13px] font-semibold text-inkMuted leading-relaxed">
+            <span class="font-extrabold text-ink block mb-1">Tanda lain pada remaja (Ayo Sehat Kemenkes RI):</span>
+            Kulit tampak pucat, sering pusing, perubahan suasana hati, detak jantung lebih cepat, dan sesak napas bila anemia berat.
+          </div>
+
+          <div class="mt-3 p-3.5 rounded-2xl bg-blueMintSoft border border-[#BCE1EA] text-[13px] font-bold text-[#147082]">
+            Segera periksa ke fasilitas kesehatan bila mengalami gejala tersebut.
+          </div>
+        `;
+      } else if (index === 2) {
+        body.innerHTML = `
+          <h2 class="text-lg font-bold text-ink mb-3">Aturan Minum TTD</h2>
+          <div class="space-y-3 text-[13px] font-semibold text-inkMuted leading-relaxed">
+            <div class="p-3.5 rounded-2xl bg-pinkSoft border border-pinkBorder">
+              <span class="font-extrabold text-berry block mb-0.5">Komposisi Standar (Permenkes No. 88/2014)</span>
+              <span class="text-ink font-bold">Zat besi setara 60 mg besi elemental + 400 mcg (0,4 mg) asam folat.</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-mintSoft border border-[#BCEBD6]">
+              <span class="font-extrabold text-teal block mb-0.5">Dosis Remaja Putri (12–18 Tahun)</span>
+              <span class="text-ink font-bold">1 tablet setiap minggu sepanjang tahun.</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-blueMintSoft border border-[#BCE1EA]">
+              <span class="font-extrabold text-[#147082] block mb-0.5">Penyerapan Lebih Optimal</span>
+              Konsumsi bersama <strong>air putih</strong> serta makanan/buah sumber <strong>vitamin C</strong> atau <strong>protein hewani</strong>.
+            </div>
+            <div class="p-3.5 rounded-2xl bg-creamSoft border border-[#F5DDA9]">
+              <span class="font-extrabold text-amber-800 block mb-0.5">Hindari Bersamaan Dengan</span>
+              <strong>Teh, kopi, susu</strong>, tablet kalsium dosis tinggi, atau obat sakit maag karena menghambat penyerapan zat besi.
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#FFF8FB] border border-pinkBorder">
+              <span class="font-extrabold text-ink block mb-0.5">Efek Samping Ringan Normal</span>
+              Mual ringan, nyeri lambung/ulu hati, konstipasi/diare, serta <strong>tinja berwarna hitam</strong> (tidak berbahaya).
+            </div>
+          </div>
+        `;
+      } else {
+        const done = state.ttdChecklist.filter(Boolean).length;
+        body.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 class="text-lg font-bold text-ink">Checklist Praktik TTD</h2>
+            <span class="px-2.5 py-1 rounded-full bg-mintSoft text-teal text-[11.5px] font-extrabold shrink-0">${done} dari 5 langkah dicentang</span>
+          </div>
+          <div class="space-y-2.5">
+            ${TTD_CHECKLIST_ITEMS.map((item, idx) => {
+              const checked = state.ttdChecklist[idx];
+              return `
+                <button type="button" onclick="toggleChecklist(${idx})" class="w-full p-3 rounded-2xl border text-left flex items-start gap-3 transition cursor-pointer ${checked ? 'bg-mintSoft border-[#9FE0C2] text-ink' : 'bg-[#FFF8FB] border-pinkBorder text-inkMuted'}">
+                  <span class="w-6 h-6 shrink-0 rounded-lg border-2 flex items-center justify-center text-xs font-extrabold ${checked ? 'bg-teal border-teal text-white' : 'bg-white border-pinkRing text-transparent'}">✓</span>
+                  <span class="text-[13px] font-semibold leading-snug">${idx + 1}. ${item}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+    }
+
+    function toggleChecklist(idx) {
+      state.ttdChecklist[idx] = !state.ttdChecklist[idx];
+      saveState();
+      setMateriTab(3);
+    }
+
+    // =========================================================================
+    // HALAMAN 5 — POST-TEST INTERAKTIF (10 SOAL AKURAT)
+    // =========================================================================
+    const QUIZ_QUESTIONS = [
+      {
+        q: 'Apa yang dimaksud dengan anemia?',
+        opts: [
+          'Kadar gula darah terlalu tinggi',
+          'Kadar hemoglobin atau sel darah merah di bawah batas normal',
+          'Tekanan darah meningkat tiba-tiba',
+          'Kekurangan cairan tubuh saat olahraga',
+        ],
+        ans: 1,
+        exp: 'Anemia adalah kondisi kadar hemoglobin (Hb) atau sel darah merah dalam darah berada di bawah batas normal.',
+      },
+      {
+        q: 'Menurut WHO 2024, berapakah batas kadar Hb normal untuk perempuan tidak hamil usia 12–14 tahun dan 15–65 tahun?',
+        opts: ['≥ 10,0 g/dL', '≥ 11,0 g/dL', '≥ 12,0 g/dL', '≥ 14,0 g/dL'],
+        ans: 2,
+        exp: 'Menurut pedoman WHO 2024, batas Hb normal perempuan tidak hamil usia 12–14 tahun dan 15–65 tahun adalah ≥ 12,0 g/dL.',
+      },
+      {
+        q: 'Berapakah rentang kadar Hb untuk kategori anemia ringan pada remaja putri?',
+        opts: ['11,0–11,9 g/dL', '8,0–10,9 g/dL', '< 8,0 g/dL', '12,0–13,5 g/dL'],
+        ans: 0,
+        exp: 'Anemia ringan pada remaja putri (perempuan tidak hamil) berada pada rentang kadar Hb 11,0–11,9 g/dL.',
+      },
+      {
+        q: 'Manakah kepanjangan gejala 5L pada anemia yang tepat?',
+        opts: [
+          'Lemas, Lapar, Lupa, Lelah, Limbung',
+          'Lemah, Letih, Lesu, Lelah, Lalai',
+          'Letih, Lambat, Lesu, Loyo, Lupa',
+          'Lemah, Lelah, Lapar, Lesu, Limbung',
+        ],
+        ans: 1,
+        exp: 'Gejala 5L pada anemia adalah Lemah, Letih, Lesu, Lelah, dan Lalai.',
+      },
+      {
+        q: 'Berdasarkan SKI 2023, berapakah prevalensi anemia pada remaja usia 15–24 tahun di Indonesia?',
+        opts: ['8,5%', '12,0%', '15,5%', '25,0%'],
+        ans: 2,
+        exp: 'Menurut Survei Kesehatan Indonesia (SKI) 2023, prevalensi anemia remaja usia 15–24 tahun mencapai 15,5%.',
+      },
+      {
+        q: 'Komposisi standar 1 Tablet Tambah Darah (TTD) program Kemenkes RI (Permenkes No. 88/2014) adalah...',
+        opts: [
+          '30 mg besi elemental + 200 mcg asam folat',
+          '60 mg besi elemental + 400 mcg (0,4 mg) asam folat',
+          '50 mg vitamin C + 400 mcg kalsium',
+          '15 mg besi elemental + 100 mcg asam folat',
+        ],
+        ans: 1,
+        exp: 'Setiap tablet TTD program pemerintah mengandung setara 60 mg besi elemental dan 400 mcg (0,4 mg) asam folat.',
+      },
+      {
+        q: 'Berapakah dosis pencegahan TTD yang dianjurkan bagi remaja putri usia 12–18 tahun?',
+        opts: [
+          '1 tablet setiap hari',
+          '1 tablet setiap minggu sepanjang tahun',
+          '1 tablet setiap bulan',
+          'Hanya saat sedang pusing',
+        ],
+        ans: 1,
+        exp: 'Remaja putri usia 12–18 tahun dianjurkan minum 1 tablet TTD setiap minggu sepanjang tahun.',
+      },
+      {
+        q: 'Minuman atau zat apakah yang membantu meningkatkan penyerapan zat besi dari TTD?',
+        opts: [
+          'Teh manis hangat',
+          'Kopi hitam',
+          'Buah/jus kaya vitamin C dan protein hewani',
+          'Obat sakit maag',
+        ],
+        ans: 2,
+        exp: 'Vitamin C dan protein hewani membantu penyerapan zat besi di dalam tubuh menjadi lebih optimal.',
+      },
+      {
+        q: 'Minuman apakah yang sebaiknya dihindari bersamaan dengan TTD karena dapat menghambat penyerapan zat besi?',
+        opts: ['Air putih', 'Jus jeruk', 'Teh dan kopi', 'Jus jambu biji'],
+        ans: 2,
+        exp: 'Teh dan kopi mengandung zat yang dapat menghambat penyerapan zat besi bila diminum bersamaan dengan TTD.',
+      },
+      {
+        q: 'Manakah contoh efek samping ringan TTD yang tidak berbahaya dan perlu dikenali?',
+        opts: [
+          'Tinja berwarna hitam, mual ringan, atau rasa tidak nyaman di perut',
+          'Penglihatan kabur mendadak',
+          'Demam tinggi berhari-hari',
+          'Sesak napas berat',
+        ],
+        ans: 0,
+        exp: 'Tinja berwarna hitam, mual ringan, atau rasa tidak nyaman di perut merupakan efek samping ringan normal zat besi dan tidak berbahaya.',
+      },
+    ];
+
+    let quizStarted = false;
+    let quizFinished = false;
+    let qIndex = 0;
+    let qCorrect = 0;
+    let qStreak = 0;
+    let qBestStreak = 0;
+    let qRunXp = 0;
+    let qLog = [];
+
+    function startQuiz() {
+      quizStarted = true;
+      quizFinished = false;
+      qIndex = 0;
+      qCorrect = 0;
+      qStreak = 0;
+      qBestStreak = 0;
+      qRunXp = 0;
+      qLog = [];
+
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-play').classList.remove('hidden');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const item = QUIZ_QUESTIONS[qIndex];
+      document.getElementById('q-step').textContent = `Soal ${qIndex + 1}/10`;
+      document.getElementById('q-streak').textContent = `Streak: ${qStreak}`;
+      document.getElementById('q-xp').textContent = `+${qRunXp} XP`;
+      document.getElementById('q-progress').style.width = `${((qIndex + 1) / QUIZ_QUESTIONS.length) * 100}%`;
+      document.getElementById('q-question').textContent = item.q;
+      document.getElementById('q-explanation').classList.add('hidden');
+      document.getElementById('btn-q-next').classList.add('hidden');
+
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('q-options').innerHTML = item.opts.map((opt, i) => `
+        <button type="button" id="q-opt-${i}" onclick="chooseAnswer(${i})" class="w-full p-3.5 rounded-2xl border-2 border-pinkBorder bg-[#FFF8FB] hover:bg-pinkSoft text-left flex items-start gap-3 text-[13.5px] font-bold text-ink transition active:scale-[0.98] cursor-pointer">
+          <span class="w-6 h-6 shrink-0 rounded-full bg-white border border-pinkBorder text-berry text-xs font-extrabold flex items-center justify-center">${letters[i]}</span>
+          <span class="leading-snug">${opt}</span>
+        </button>
+      `).join('');
+    }
+
+    function chooseAnswer(chosen) {
+      const item = QUIZ_QUESTIONS[qIndex];
+      const isRight = chosen === item.ans;
+      qLog.push({ chosen, isRight });
+
+      item.opts.forEach((_, i) => {
+        const btn = document.getElementById(`q-opt-${i}`);
+        btn.disabled = true;
+        if (i === item.ans) {
+          btn.className = 'w-full p-3.5 rounded-2xl border-2 border-teal bg-mintSoft text-left flex items-start gap-3 text-[13.5px] font-bold text-ink';
+        } else if (i === chosen && !isRight) {
+          btn.className = 'w-full p-3.5 rounded-2xl border-2 border-berry bg-pinkSoft text-left flex items-start gap-3 text-[13.5px] font-bold text-berry';
+        } else {
+          btn.className = 'w-full p-3.5 rounded-2xl border border-gray-200 bg-gray-50 text-left flex items-start gap-3 text-[13.5px] font-semibold text-gray-400';
+        }
+      });
+
+      const expBox = document.getElementById('q-explanation');
+      if (isRight) {
+        qCorrect++;
+        qStreak++;
+        if (qStreak > qBestStreak) qBestStreak = qStreak;
+        qRunXp += 10;
+        expBox.className = 'mt-4 p-3.5 rounded-2xl text-[13px] font-semibold leading-relaxed bg-mintSoft border border-[#BCEBD6] text-ink';
+        expBox.innerHTML = `<strong class="text-teal">Benar! (+10 XP)</strong><br>${item.exp}`;
+      } else {
+        qStreak = 0;
+        expBox.className = 'mt-4 p-3.5 rounded-2xl text-[13px] font-semibold leading-relaxed bg-pinkSoft border border-pinkBorder text-ink';
+        expBox.innerHTML = `<strong class="text-berry">Pembahasan:</strong><br>${item.exp}`;
+      }
+      expBox.classList.remove('hidden');
+
+      document.getElementById('q-streak').textContent = `Streak: ${qStreak}`;
+      document.getElementById('q-xp').textContent = `+${qRunXp} XP`;
+
+      const nextBtn = document.getElementById('btn-q-next');
+      nextBtn.textContent = qIndex === QUIZ_QUESTIONS.length - 1 ? 'Lihat Hasil Akhir' : 'Soal Berikutnya';
+      nextBtn.classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      if (qIndex < QUIZ_QUESTIONS.length - 1) {
+        qIndex++;
+        renderQuizQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function getScoreCategory(score) {
+      if (score >= 85) return { label: 'Sangat Baik', cls: 'bg-mintSoft text-teal border border-[#BCEBD6]' };
+      if (score >= 70) return { label: 'Baik', cls: 'bg-blueMintSoft text-[#147082] border border-[#BCE1EA]' };
+      if (score >= 55) return { label: 'Cukup', cls: 'bg-creamSoft text-amber-800 border border-[#F5DDA9]' };
+      return { label: 'Perlu Pendampingan', cls: 'bg-pinkSoft text-berry border border-pinkBorder' };
+    }
+
+    function finishQuiz() {
+      quizFinished = true;
+      const score = Math.round((qCorrect / QUIZ_QUESTIONS.length) * 100);
+      const cat = getScoreCategory(score);
+
+      state.xp += qRunXp;
+      if (score > state.bestScore) state.bestScore = score;
+      if (!state.stickers.s3) {
+        state.stickers.s3 = true;
+        state.xp += 25;
+        showToast('Stiker Hema Juara Post-Test terbuka (+25 XP bonus)!');
+      }
+      state.history.unshift({
+        score,
+        cat: cat.label,
+        correct: qCorrect,
+        date: new Date().toLocaleDateString('id-ID', { dateStyle: 'medium' }),
+      });
+      state.history = state.history.slice(0, 10);
+      saveState();
+
+      document.getElementById('quiz-play').classList.add('hidden');
+      document.getElementById('quiz-result').classList.remove('hidden');
+      document.getElementById('res-score').textContent = score;
+      const catEl = document.getElementById('res-category');
+      catEl.textContent = cat.label;
+      catEl.className = `inline-block mt-3 px-4 py-1.5 rounded-full text-xs font-extrabold ${cat.cls}`;
+
+      document.getElementById('res-correct').textContent = qCorrect;
+      document.getElementById('res-wrong').textContent = QUIZ_QUESTIONS.length - qCorrect;
+      document.getElementById('res-best-streak').textContent = qBestStreak;
+
+      document.getElementById('res-review-list').innerHTML = QUIZ_QUESTIONS.map((item, i) => {
+        const log = qLog[i];
+        return `
+          <div class="p-3 rounded-2xl border ${log.isRight ? 'bg-mintSoft/60 border-[#BCEBD6]' : 'bg-pinkSoft/60 border-pinkBorder'} text-[12.5px]">
+            <p class="font-bold text-ink">${i + 1}. ${item.q}</p>
+            <p class="mt-1 font-semibold ${log.isRight ? 'text-teal' : 'text-berry'}">
+              ${log.isRight ? '✓ Benar' : `✗ Jawabanmu: ${item.opts[log.chosen]}`}
+            </p>
+            <p class="mt-0.5 text-inkMuted font-semibold">Kunci: ${item.opts[item.ans]}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function copyQuizSummary() {
+      const score = Math.round((qCorrect / QUIZ_QUESTIONS.length) * 100);
+      const cat = getScoreCategory(score).label;
+      const text = [
+        'Ringkasan Hasil Post-Test GenSehat',
+        `Skor: ${score}/100 (${cat})`,
+        `Benar: ${qCorrect} | Salah: ${QUIZ_QUESTIONS.length - qCorrect} | Streak Terbaik: ${qBestStreak}`,
+        'GenSehat · SMK Batik 2 Surakarta · Universitas Sahid Surakarta 2026',
+      ].join('\n');
+      safeCopy(text, 'Ringkasan hasil berhasil disalin!');
+    }
+
+    // =========================================================================
+    // HALAMAN 6 — KOLEKSI STIKER & RESET INLINE
+    // =========================================================================
+    const STICKER_ITEMS = [
+      { key: 's1', title: 'Kenalan', bg: 'bg-pinkSoft', border: 'border-pinkBorder', icon: `<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z" fill="#EC4E83"/>` },
+      { key: 's2', title: 'Pembelajar', bg: 'bg-mintSoft', border: 'border-[#BCEBD6]', icon: `<path d="M4 7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v12l-8-3-8 3V7Z" fill="#1E9B8A"/>` },
+      { key: 's3', title: 'Pejuang Post-Test', bg: 'bg-creamSoft', border: 'border-[#F5DDA9]', icon: `<path d="M12 3l2.6 5.3 5.9.8-4.2 4.1 1 5.8L12 16.2 6.7 19l1-5.8-4.2-4.1 5.9-.8L12 3Z" fill="#E39D25"/>` },
+      { key: 's4', title: 'Panduan', bg: 'bg-blueMintSoft', border: 'border-[#BCE1EA]', icon: `<path d="M5 12l4 4L19 7" stroke="#147082" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>` },
+    ];
+
+    function renderStickerGrid() {
+      document.getElementById('guide-sticker-grid').innerHTML = STICKER_ITEMS.map(item => {
+        const unlocked = state.stickers[item.key];
+        return `
+          <div class="rounded-2xl p-3.5 text-center border-2 ${unlocked ? `${item.bg} ${item.border}` : 'bg-gray-50 border-dashed border-gray-200 opacity-65'}">
+            <div class="w-11 h-11 mx-auto rounded-full bg-white flex items-center justify-center shadow-sm">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">${item.icon}</svg>
+            </div>
+            <p class="mt-2 text-[12.5px] font-bold text-ink leading-tight">${item.title}</p>
+            <p class="mt-0.5 text-[11px] font-extrabold ${unlocked ? 'text-teal' : 'text-inkMuted'}">${unlocked ? 'Terkumpul' : 'Terkunci'}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleResetConfirm(show) {
+      document.getElementById('reset-confirm-inline').classList.toggle('hidden', !show);
+      document.getElementById('btn-open-reset').classList.toggle('hidden', show);
+    }
+
+    function resetAllProgress() {
+      state = structuredClone(DEFAULT_STATE);
+      saveState();
+      toggleResetConfirm(false);
+      renderStickerGrid();
+      syncCtaButtons();
+      showToast('Semua progres berhasil direset.');
+    }
+
+    // Inisialisasi awal
+    window.addEventListener('DOMContentLoaded', () => {
+      syncCountersUI();
+      initProfilePhoto();
+      renderStickerGrid();
+    });
   </script>
 </body>
 </html>
